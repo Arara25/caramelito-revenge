@@ -2,21 +2,29 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class movimentacao : MonoBehaviour
+public class movimentacaoPlayer : MonoBehaviour
 {
-    public float speed;
-    float speedBase;
+    Rigidbody2D rb;
+    public float velocidade;
 
-    // Start is called before the first frame update
     void Start()
     {
-        speed = speedBase;
-        
+        rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
+        float hori = Input.GetAxis("Horizontal");
+        float vert = Input.GetAxis("Vertical");
 
+        Vector2 direcaoFrente = transform.up;
+        Vector2 direcaoDireita = transform.right;
+
+        Vector2 direcaoMovimento = (direcaoFrente * vert + direcaoDireita * hori).normalized;
+
+        if (direcaoMovimento != Vector2.zero)
+        {
+            rb.MovePosition(rb.position + direcaoMovimento * velocidade * 1.5f * Time.fixedDeltaTime);
+        }
     }
 }
