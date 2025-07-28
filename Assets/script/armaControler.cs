@@ -8,7 +8,7 @@ public class armaControle : MonoBehaviour
     public GameObject target;
     public float forca = 10;
     public List<GameObject> armas = new List<GameObject>();
-    GameObject armaEquipada;
+    public GameObject armaEquipada;
     Vector2 direcao;
     int danoEquipado;
     int numProjeteis;
@@ -16,14 +16,15 @@ public class armaControle : MonoBehaviour
     bool autoEquipado;
     bool podeDisparar = true;
     Coroutine disparando;
+    skillManager skill;
 
     void Start()
     {
+        skill = GetComponentInParent<skillManager>();
         if (armas.Count > 0)
         {
             EquipaArma(0);
         }
-        
     }
 
     void Update()
@@ -38,12 +39,6 @@ public class armaControle : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1)) EquipaArma(0);
         else if (Input.GetKeyDown(KeyCode.Alpha2)) EquipaArma(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
-
-        if (Input.GetKeyDown(KeyCode.Mouse0) && podeDisparar)
-        {
-           
-           
-        }
     }
 
     void EquipaArma(int i)
@@ -53,8 +48,9 @@ public class armaControle : MonoBehaviour
         if (i < armas.Count)
         {
             armaEquipada = armas[i];
-            gameObject.GetComponent<SpriteRenderer>().sprite = armas[i].GetComponent<armas>().arma.armaSprite;
-            var obj = armaEquipada.GetComponent<armas>().arma;
+            gameObject.GetComponent<SpriteRenderer>().sprite = armas[i].GetComponent<arma>().ArmaObj.armaSprite;
+            skill.tradeGun(armas[i].GetComponent<arma>().ArmaObj);
+            var obj = armaEquipada.GetComponent<arma>().ArmaObj;
             danoEquipado = obj.dano;
             fireRateEquipado = obj.fireRate;
             autoEquipado = obj.auto;

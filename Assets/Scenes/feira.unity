@@ -501,7 +501,7 @@ GameObject:
   m_Component:
   - component: {fileID: 519420032}
   - component: {fileID: 519420031}
-  - component: {fileID: 519420029}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: Untagged
@@ -509,14 +509,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &519420029
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
 --- !u!20 &519420031
 Camera:
   m_ObjectHideFlags: 0
@@ -583,6 +575,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1928553584}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &521302140
 GameObject:
   m_ObjectHideFlags: 0
@@ -1268,6 +1274,7 @@ MonoBehaviour:
   - {fileID: 548584161802885585, guid: 5542eb542e8c6e54b8cc8dbe245e43bf, type: 3}
   - {fileID: 3737209128538615346, guid: 17ac5214befd23b49b4bb678b6a452e9, type: 3}
   - {fileID: 3038692503552505985, guid: b6be6a06e48e74c4fac083042eb4f95d, type: 3}
+  armaEquipada: {fileID: 0}
 --- !u!1 &1375395998
 GameObject:
   m_ObjectHideFlags: 0
@@ -1357,9 +1364,11 @@ GameObject:
   - component: {fileID: 1498901922}
   - component: {fileID: 1498901921}
   - component: {fileID: 1498901920}
+  - component: {fileID: 1498901924}
+  - component: {fileID: 1498901925}
   m_Layer: 0
   m_Name: player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1436,7 +1445,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.82, y: -0.75}
+  m_AnchoredPosition: {x: -3.36, y: -0.21}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1498901920
@@ -1452,6 +1461,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   barraEstamina: {fileID: 894152825}
+  recoverValor: 3
   estaminaTela: {fileID: 1182170600}
 --- !u!114 &1498901921
 MonoBehaviour:
@@ -1466,6 +1476,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocidade: 2
+  gastoEst: 5
+  multiplicadorSpeed: 2
 --- !u!61 &1498901922
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1537,7 +1549,35 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
+--- !u!114 &1498901924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498901917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54f06a038c9852a43be3732b1bfd989d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  latido: {fileID: 6648051327634296123, guid: 8ac0eb60739037448b85fa98ef4daeec, type: 3}
+  forca: 200
+  target: {fileID: 1794946149}
+--- !u!114 &1498901925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498901917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0276d94e69339c147ae69a36bcac9233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vidaBase: 150
 --- !u!1 &1539980810
 GameObject:
   m_ObjectHideFlags: 0
@@ -2048,6 +2088,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1928553584}
+  - component: {fileID: 1928553585}
   m_Layer: 0
   m_Name: gameManager
   m_TagString: Untagged
@@ -2072,6 +2113,25 @@ Transform:
   - {fileID: 1702718557}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1928553585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928553583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c521c15a25b3f4642ba112dd271c7295, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemy: {fileID: 475506293721998647, guid: 0aebedf9c2df2504da7311afe527689c, type: 3}
+  enemies:
+  - {fileID: 11400000, guid: 1156af89f95e6604185a22b3b6b346b1, type: 2}
+  - {fileID: 11400000, guid: 51d5b5b6a5a7de34c8b8bfeb896b059c, type: 2}
+  intervaloSpawn: 0.2
+  rangeSpawnX: 35
+  rangeSpawnY: 35
 --- !u!1 &1933150332
 GameObject:
   m_ObjectHideFlags: 0
@@ -2157,7 +2217,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1936633121}
   - component: {fileID: 1936633123}
-  - component: {fileID: 1936633122}
+  - component: {fileID: 1936633124}
   m_Layer: 0
   m_Name: playerCam
   m_TagString: MainCamera
@@ -2180,14 +2240,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1498901919}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &1936633122
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936633120}
-  m_Enabled: 1
 --- !u!20 &1936633123
 Camera:
   m_ObjectHideFlags: 0
@@ -2239,6 +2291,20 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1936633124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936633120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &1967224981
 GameObject:
   m_ObjectHideFlags: 0

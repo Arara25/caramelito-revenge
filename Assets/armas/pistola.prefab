@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 548584161802885585}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.101643, y: -0.9279157, z: 0}
+  m_LocalPosition: {x: 5.012, y: -0.955, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 548584161802885585}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f47148335d184ca90c23624650b63, type: 3}
+  m_Script: {fileID: 11500000, guid: 067eacea9a4401143a01e419c1b0bd21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arma: {fileID: 11400000, guid: 18052f8d68cd79b42a8502b6a1d8991c, type: 2}
+  ArmaObj: {fileID: 11400000, guid: 18052f8d68cd79b42a8502b6a1d8991c, type: 2}

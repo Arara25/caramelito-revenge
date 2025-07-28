@@ -94,7 +94,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3737209128538615346}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f47148335d184ca90c23624650b63, type: 3}
+  m_Script: {fileID: 11500000, guid: 067eacea9a4401143a01e419c1b0bd21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arma: {fileID: 11400000, guid: 836dd48ea13f8bc4d9ad4604282c87ee, type: 2}
+  ArmaObj: {fileID: 11400000, guid: 836dd48ea13f8bc4d9ad4604282c87ee, type: 2}

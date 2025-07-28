@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1199954212315710612}
   - component: {fileID: 7910409004269629853}
-  - component: {fileID: 3403039599322504299}
+  - component: {fileID: 5490184784997797836}
   m_Layer: 0
   m_Name: ak
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3403039599322504299
+--- !u!114 &5490184784997797836
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3038692503552505985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd9f47148335d184ca90c23624650b63, type: 3}
+  m_Script: {fileID: 11500000, guid: 067eacea9a4401143a01e419c1b0bd21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arma: {fileID: 11400000, guid: 096982d32cd53ea48b011b6fadc15e63, type: 2}
+  ArmaObj: {fileID: 11400000, guid: 096982d32cd53ea48b011b6fadc15e63, type: 2}
