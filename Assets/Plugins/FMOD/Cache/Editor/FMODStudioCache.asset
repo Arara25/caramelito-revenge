@@ -1,5 +1,147 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6346439861872442502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/Ambience_fair
+  m_EditorClassIdentifier: 
+  Path: event:/sfx/Ambience_fair
+  Guid:
+    Data1: 74135779
+    Data2: 1191338136
+    Data3: 1536535944
+    Data4: -1687387000
+  Banks:
+  - {fileID: 8143143501286473484}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 106750
+--- !u!114 &-5172040152939987976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/caramelo/voice_dog
+  m_EditorClassIdentifier: 
+  Path: event:/caramelo/voice_dog
+  Guid:
+    Data1: 1220963872
+    Data2: 1224306084
+    Data3: 1685905837
+    Data4: 866145948
+  Banks:
+  - {fileID: -1531944809136723959}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 5721512297404678191}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1793
+--- !u!114 &-4999808809541403978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 638894907891717665
+  FileSizes:
+  - Name: Desktop
+    Value: 1336
+  Exists: 1
+--- !u!114 &-4999110949546355527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/UI.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/UI.bank
+  Name: UI
+  StudioPath: bank:/UI
+  lastModified: 638894907893783152
+  FileSizes:
+  - Name: Desktop
+    Value: 8224
+  Exists: 1
+--- !u!114 &-2166127519762627963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/music/music02
+  m_EditorClassIdentifier: 
+  Path: event:/music/music02
+  Guid:
+    Data1: -1505943226
+    Data2: 1335151894
+    Data3: -715547461
+    Data4: 1233285673
+  Banks:
+  - {fileID: 3618181146546360244}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 18780
+--- !u!114 &-1531944809136723959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/caramelo.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/caramelo.bank
+  Name: caramelo
+  StudioPath: bank:/caramelo
+  lastModified: 638894907880843534
+  FileSizes:
+  - Name: Desktop
+    Value: 38240
+  Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12,10 +154,248 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
-  EditorBanks: []
-  EditorEvents: []
+  EditorBanks:
+  - {fileID: -4999808809541403978}
+  - {fileID: -1531944809136723959}
+  - {fileID: 8857533910885863477}
+  - {fileID: 6298693489090090449}
+  - {fileID: 3618181146546360244}
+  - {fileID: 8143143501286473484}
+  - {fileID: -4999110949546355527}
+  EditorEvents:
+  - {fileID: -5172040152939987976}
+  - {fileID: 573263838855121774}
+  - {fileID: -2166127519762627963}
+  - {fileID: 640270249410685991}
+  - {fileID: -6346439861872442502}
+  - {fileID: 6224298009426753639}
   EditorParameters: []
-  MasterBanks: []
-  StringsBanks: []
-  cacheTime: 0
-  cacheVersion: 131625
+  MasterBanks:
+  - {fileID: 6298693489090090449}
+  StringsBanks:
+  - {fileID: -4999808809541403978}
+  cacheVersion: 131848
+  cacheTime: 638894907893783152
+  SerializableEventsDict:
+  - key: event:/caramelo/voice_dog
+    index: 0
+  - key: event:/caramelo/step
+    index: 1
+  - key: event:/music/music02
+    index: 2
+  - key: event:/music/music01
+    index: 3
+  - key: event:/sfx/Ambience_fair
+    index: 4
+  - key: event:/UI/button
+    index: 5
+--- !u!114 &573263838855121774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/caramelo/step
+  m_EditorClassIdentifier: 
+  Path: event:/caramelo/step
+  Guid:
+    Data1: 139416143
+    Data2: 1216944985
+    Data3: 283747762
+    Data4: -2089871516
+  Banks:
+  - {fileID: -1531944809136723959}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 160
+--- !u!114 &640270249410685991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/music/music01
+  m_EditorClassIdentifier: 
+  Path: event:/music/music01
+  Guid:
+    Data1: 957783456
+    Data2: 1114767517
+    Data3: 1763279291
+    Data4: 607262911
+  Banks:
+  - {fileID: 3618181146546360244}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 28608
+--- !u!114 &687753280632187752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/button/button
+  m_EditorClassIdentifier: 
+  Name: button
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 0
+  ID:
+    data1: 606163083
+    data2: 2062578433
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &3618181146546360244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/music.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/music.bank
+  Name: music
+  StudioPath: bank:/music
+  lastModified: 638894907892389240
+  FileSizes:
+  - Name: Desktop
+    Value: 634400
+  Exists: 1
+--- !u!114 &5721512297404678191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/voice_dog/sons caramelo
+  m_EditorClassIdentifier: 
+  Name: sons caramelo
+  StudioPath: 
+  Min: 0
+  Max: 10
+  Default: 0
+  ID:
+    data1: 2645358875
+    data2: 3402255503
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &6224298009426753639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/button
+  m_EditorClassIdentifier: 
+  Path: event:/UI/button
+  Guid:
+    Data1: 6855690
+    Data2: 1283519215
+    Data3: 2135696775
+    Data4: -1179117296
+  Banks:
+  - {fileID: -4999110949546355527}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 687753280632187752}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 442
+--- !u!114 &6298693489090090449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 638894907889325341
+  FileSizes:
+  - Name: Desktop
+    Value: 1074
+  Exists: 1
+--- !u!114 &8143143501286473484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/sfx.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/sfx.bank
+  Name: sfx
+  StudioPath: bank:/sfx
+  lastModified: 638894907893143094
+  FileSizes:
+  - Name: Desktop
+    Value: 1439968
+  Exists: 1
+--- !u!114 &8857533910885863477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/characters.bank
+  m_EditorClassIdentifier: 
+  Path: ../Documents/Caramelo/Build/Desktop/characters.bank
+  Name: characters
+  StudioPath: bank:/characters
+  lastModified: 638894907888745582
+  FileSizes:
+  - Name: Desktop
+    Value: 506
+  Exists: 1

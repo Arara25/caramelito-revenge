@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timerSkill: 2
-  slowDown: 1.5
+  slowDown: 2
   costEst: 3
 --- !u!61 &4258499889972058951
 BoxCollider2D:
