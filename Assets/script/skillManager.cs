@@ -33,6 +33,14 @@ public class skillManager : MonoBehaviour
             persongemSkill(latido);
             est.mudancaEstamina(latido.GetComponent<latidoSkill>().costEst);
         }
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            GetComponent<MusicManager>().PlayMusic();
+        }
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            GetComponent<MusicManager>().StopMusic();
+        }   
     }
 
     public void tradeGun(ArmaOBJ gun)

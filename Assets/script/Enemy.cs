@@ -35,11 +35,11 @@ public class Enemy : MonoBehaviour
 
         srCorpo.sprite = enemyOBJ.aparencia;
         srMao.sprite = enemyOBJ.mao;
-
         vida = enemyOBJ.vida;
         speedBase = enemyOBJ.velocidade;
         speed = speedBase;
         tempoUltimoTiro = Time.time;
+        if(enemyOBJ.atirador)InvokeRepeating("Atirar", 0, .5f);
     }
 
     void Update()
@@ -48,38 +48,6 @@ public class Enemy : MonoBehaviour
 
         direcao = alvo.transform.position - transform.position;
 
-        if (enemyOBJ.atirador)
-        {
-            PerseguirComAtaque();
-        }
-        else
-        {
-            PerseguirCorpoACorpo();
-        }
-    }
-
-    void PerseguirCorpoACorpo()
-    {
-        if (direcao.magnitude > 1f)
-        {
-            transform.position = Vector3.MoveTowards(transform.position, alvo.transform.position, speed * Time.deltaTime);
-        }
-    }
-
-    void PerseguirComAtaque()
-    {
-        if (direcao.magnitude > 7f)
-        {
-            transform.position = Vector3.MoveTowards(transform.position, alvo.transform.position, speed * Time.deltaTime);
-        }
-        else
-        {
-            if (Time.time - tempoUltimoTiro > intervaloTiro)
-            {
-                Atirar();
-                tempoUltimoTiro = Time.time;
-            }
-        }
     }
 
     void Atirar()
