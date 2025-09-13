@@ -44,3 +44,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: player
+    uniqueID: 1182070845
+    locked: 0
+  - name: obstacles
+    uniqueID: 267186607
+    locked: 0
