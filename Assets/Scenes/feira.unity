@@ -1676,7 +1676,7 @@ GameObject:
   - component: {fileID: 190228870}
   - component: {fileID: 190228872}
   - component: {fileID: 190228871}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: fundo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2386,7 +2386,7 @@ GameObject:
   - component: {fileID: 354559677}
   - component: {fileID: 354559679}
   - component: {fileID: 354559678}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: skill_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3628,7 +3628,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &484844617
 Transform:
   m_ObjectHideFlags: 0
@@ -4403,7 +4403,7 @@ GameObject:
   - component: {fileID: 521302141}
   - component: {fileID: 521302143}
   - component: {fileID: 521302142}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: fundo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5037,7 +5037,7 @@ GameObject:
   - component: {fileID: 613118563}
   - component: {fileID: 613118562}
   - component: {fileID: 613118561}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8366,7 +8366,7 @@ GameObject:
   - component: {fileID: 1139755324}
   - component: {fileID: 1139755326}
   - component: {fileID: 1139755325}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: fundo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8950,7 +8950,7 @@ GameObject:
   - component: {fileID: 1207730237}
   - component: {fileID: 1207730239}
   - component: {fileID: 1207730238}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: skill_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9108,7 +9108,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1273076016}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: botoes_Skills
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9148,7 +9148,7 @@ GameObject:
   - component: {fileID: 1277933234}
   - component: {fileID: 1277933235}
   - component: {fileID: 1277933236}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mao
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9166,12 +9166,13 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 2012414652}
   m_Father: {fileID: 1498901919}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0.089, y: -0.312}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &1277933235
@@ -9215,7 +9216,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: 1f3d5f3540464714eb0eb3893828cc78, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5b6736bde2fd0bb45bbfc87e0cdf3827, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9240,12 +9241,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bullet: {fileID: 5908124282546236691, guid: 2ef5d0b2bf836d84eacbf4ae8a4a2bcf, type: 3}
   target: {fileID: 1794946149}
+  armaEquipada: {fileID: 0}
+  canoArma: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  player: {fileID: 0}
   forca: 300
   armas:
   - {fileID: 548584161802885585, guid: 5542eb542e8c6e54b8cc8dbe245e43bf, type: 3}
   - {fileID: 3737209128538615346, guid: 17ac5214befd23b49b4bb678b6a452e9, type: 3}
   - {fileID: 3038692503552505985, guid: b6be6a06e48e74c4fac083042eb4f95d, type: 3}
-  armaEquipada: {fileID: 0}
 --- !u!1 &1278942682
 GameObject:
   m_ObjectHideFlags: 0
@@ -10760,7 +10764,7 @@ GameObject:
   - component: {fileID: 1498901920}
   - component: {fileID: 1498901924}
   - component: {fileID: 1498901925}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -10855,7 +10859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   estaminaValor: 20
-  barraEstamina: {fileID: 0}
+  barraEstamina: {fileID: 1113146307}
   recoverValor: 3
   estaminaTela: {fileID: 0}
 --- !u!114 &1498901921
@@ -10960,7 +10964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54f06a038c9852a43be3732b1bfd989d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  est: {fileID: 0}
+  est: {fileID: 1498901920}
   latido: {fileID: 6648051327634296123, guid: 8ac0eb60739037448b85fa98ef4daeec, type: 3}
   forca: 200
   target: {fileID: 1794946149}
@@ -14714,7 +14718,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928553583}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c521c15a25b3f4642ba112dd271c7295, type: 3}
   m_Name: 
@@ -15430,6 +15434,41 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2012414651
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2012414652}
+  m_Layer: 8
+  m_Name: Cano da arma
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2012414652
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012414651}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1277933234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.46, y: 0.209}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2049419892
 GameObject:
   m_ObjectHideFlags: 0
@@ -16435,7 +16474,7 @@ GameObject:
   - component: {fileID: 2110508423}
   - component: {fileID: 2110508425}
   - component: {fileID: 2110508424}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: skill_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

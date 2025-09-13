@@ -15,14 +15,14 @@ public class estamina : MonoBehaviour
     
     void Start()
     {
-        estaminaTela.text = estaminaValor.ToString();
+        //estaminaTela.text = estaminaValor.ToString();
         estaminaValorReserva = estaminaValor;
     }
     void estaminaBarra()
     {
         float fillAmount = (estaminaValor / estaminaValorReserva);
         barraEstamina.fillAmount = fillAmount;
-        estaminaTela.text = estaminaValor.ToString();
+      //estaminaTela.text = estaminaValor.ToString();
         if(recover == null) recover = StartCoroutine(recoverEstamiana());
     }
 

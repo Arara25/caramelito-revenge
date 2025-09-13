@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 143136056250742170}
   - component: {fileID: 2915522605364904354}
   - component: {fileID: 5785837259594799657}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: inimigo
   m_TagString: enemy
   m_Icon: {fileID: 0}
@@ -195,6 +195,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 964820c25925f0a44b088d353fa89729, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  target: {fileID: 0}
+  speed: 2
+  repathInterval: 0.5
+  reachThreshold: 0.25
 --- !u!1 &4434783547313998726
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,7 +211,7 @@ GameObject:
   - component: {fileID: 6326005142937445549}
   - component: {fileID: 2869224953055445924}
   - component: {fileID: 2429795704420723297}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: mao
   m_TagString: Untagged
   m_Icon: {fileID: 0}

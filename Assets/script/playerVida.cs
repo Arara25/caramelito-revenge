@@ -5,7 +5,7 @@ using UnityEngine;
 public class playerVida : MonoBehaviour
 {
     public float vidaBase;
-    float vida;
+    public float vida;
 
 
     void Start()
