@@ -47,11 +47,15 @@ public class armaControle : MonoBehaviour
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         target.transform.position = mousePos;
 
+        //mantendo sempre a arma na frente do player
+        spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+        
         direcao = target.transform.position - transform.position;
         float angulo = Mathf.Atan2(direcao.y, direcao.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angulo);
 
-        spriteRenderer.flipY = angulo > 90 || angulo < -90 ? true : false;
+        transform.localScale = angulo > 90 || angulo < -90 ? new Vector3(1,-1,1): new Vector3(1, 1, 1);
+        
         player.GetComponent<SpriteRenderer>().flipX = angulo > 90 || angulo < -90 ? true : false;
 
         if (Input.GetKeyDown(KeyCode.Alpha1)) EquipaArma(0);

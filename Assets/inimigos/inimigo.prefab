@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 143136056250742170}
   - component: {fileID: 2915522605364904354}
   - component: {fileID: 5785837259594799657}
+  - component: {fileID: 5500338283072902846}
   m_Layer: 7
   m_Name: inimigo
   m_TagString: enemy
@@ -199,6 +200,20 @@ MonoBehaviour:
   speed: 2
   repathInterval: 0.5
   reachThreshold: 0.25
+--- !u!114 &5500338283072902846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475506293721998647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbbd6b7fcd50c9748ab1084803d2f183, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spriteRenderer: {fileID: 0}
+  offset: -10
 --- !u!1 &4434783547313998726
 GameObject:
   m_ObjectHideFlags: 0

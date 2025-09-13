@@ -79,4 +79,6 @@ public class MovimentacaoPlayer : MonoBehaviour
         // Movimento físico
         rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
     }
+
+    
 }

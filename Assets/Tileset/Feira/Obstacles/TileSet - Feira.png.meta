@@ -1,0 +1,472 @@
+fileFormatVersion: 2
+guid: 9e56beb4500550d428d07c7083c633b0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TileSet - Feira_15
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 951
+        width: 29
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b37aabf656778946b33f11df0422c69
+      internalID: -1126422295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_16
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 960
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 463d8ad07629e8d44a12a771a28c17cb
+      internalID: 259745789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_23
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 837
+        width: 68
+        height: 123
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a7310f2c00bd4a43956212bf380daf9
+      internalID: -64877433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_24
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 835
+        width: 33
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1068deed3473c42449f707c801af8657
+      internalID: -1851909014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_32
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 508
+        width: 114
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2235b3781de90454bb6ac62d5b732af2
+      internalID: -1208990223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_33
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 507
+        width: 114
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 400d86f31de80df468e7275bc256d24a
+      internalID: 646661847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_34
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 497
+        width: 43
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6144643ea07f0334fba4eb173b4ea480
+      internalID: -1430402228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_35
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 497
+        width: 43
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16e812ed4e6d60943bb1c57c5fb773ed
+      internalID: 1106819067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_36
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 375
+        width: 118
+        height: 213
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740d6575d2c2763468bfb96cb037e2e5
+      internalID: 1038538707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_37
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 312
+        width: 114
+        height: 93
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e107e310eca4d444923265d1cc8d4bb
+      internalID: 811564448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_38
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 312
+        width: 114
+        height: 93
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8db918bd7377bc340a29f7376231c435
+      internalID: -1725474079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_39
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 305
+        width: 43
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ef16609dcf413448abdba9feaa83922
+      internalID: 1742404172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_40
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 305
+        width: 43
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e95cbfbf8d0e3e547a22d0dff523cfad
+      internalID: 1139544754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_41
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 306
+        width: 48
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0e4f3724437fe141bf9c4a9bc78d0b3
+      internalID: -1750286167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TileSet - Feira_42
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 306
+        width: 50
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13ae7ad69ebd9e54d9abe84e6a5c609b
+      internalID: 2142612963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      TileSet - Feira_0: -874645699
+      TileSet - Feira_1: -486179783
+      TileSet - Feira_10: 1889579774
+      TileSet - Feira_11: -67932828
+      TileSet - Feira_12: 1500812731
+      TileSet - Feira_13: 1581313875
+      TileSet - Feira_14: 1997807720
+      TileSet - Feira_15: -1126422295
+      TileSet - Feira_16: 259745789
+      TileSet - Feira_17: 566300488
+      TileSet - Feira_18: -892107030
+      TileSet - Feira_19: 702244500
+      TileSet - Feira_2: -1090177433
+      TileSet - Feira_20: 624427183
+      TileSet - Feira_21: -987446385
+      TileSet - Feira_22: -847116209
+      TileSet - Feira_23: -64877433
+      TileSet - Feira_24: -1851909014
+      TileSet - Feira_25: 593084448
+      TileSet - Feira_26: -796063009
+      TileSet - Feira_27: 1769960689
+      TileSet - Feira_28: -1083468392
+      TileSet - Feira_29: -947149980
+      TileSet - Feira_3: -594619076
+      TileSet - Feira_30: 268128309
+      TileSet - Feira_31: 1997821627
+      TileSet - Feira_32: -1208990223
+      TileSet - Feira_33: 646661847
+      TileSet - Feira_34: -1430402228
+      TileSet - Feira_35: 1106819067
+      TileSet - Feira_36: 1038538707
+      TileSet - Feira_37: 811564448
+      TileSet - Feira_38: -1725474079
+      TileSet - Feira_39: 1742404172
+      TileSet - Feira_4: -742279922
+      TileSet - Feira_40: 1139544754
+      TileSet - Feira_41: -1750286167
+      TileSet - Feira_42: 2142612963
+      TileSet - Feira_5: 1005428555
+      TileSet - Feira_6: 16826274
+      TileSet - Feira_7: 525576167
+      TileSet - Feira_8: -129263287
+      TileSet - Feira_9: -39082810
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
