@@ -3,69 +3,80 @@ using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
-public class movimentacaoPlayer : MonoBehaviour
+public class MovimentacaoPlayer : MonoBehaviour
 {
-    Rigidbody2D rb;
-    public float velocidade;
-    public float gastoEst;
-    public float multiplicadorSpeed;
-    estamina est;
+    [Header("Movimento")]
+    public float velocidade = 5f;
+    public float multiplicadorSprint = 2f;
+    public float gastoEstPorSegundo = 5f; 
 
-    //audio dos passos
-    public string musicEventPath; // Ex: "event:/Musica/TemaPrincipal"
+    private Rigidbody2D rb;
+    private Vector2 movimento;
+
+    [Header("Corrida")]
+    public bool sprintando = false;
+
+    [Header("Estamina")]
+    public estamina est; 
+
+    [Header("FMOD")]
+    public string musicEventPath;
     private EventInstance musicInstance;
+    private bool passosTocando = false;
 
     void Start()
     {
-        musicInstance = RuntimeManager.CreateInstance(musicEventPath);
-        
         rb = GetComponent<Rigidbody2D>();
-        est = GetComponent<estamina>();
+        musicInstance = RuntimeManager.CreateInstance(musicEventPath);
+    }
+
+    void Update()
+    {
+        
+        float hori = Input.GetAxisRaw("Horizontal");
+        float vert = Input.GetAxisRaw("Vertical");
+        movimento = new Vector2(hori, vert).normalized;
+
+        
+        if (Input.GetKey(KeyCode.LeftControl) && est.estaminaValor > 0f)
+        {
+            sprintando = true;
+        }
+        else
+        {
+            sprintando = false;
+        }
+
+        // Som de passos
+        if (movimento != Vector2.zero)
+        {
+            if (!passosTocando)
+            {
+                musicInstance.start();
+                passosTocando = true;
+            }
+        }
+        else
+        {
+            if (passosTocando)
+            {
+                musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                passosTocando = false;
+            }
+        }
     }
 
     void FixedUpdate()
     {
-        PLAYBACK_STATE state;
-        musicInstance.getPlaybackState(out state);
-        float hori = Input.GetAxis("Horizontal");
-        float vert = Input.GetAxis("Vertical");
-
-        Vector2 direcaoFrente = transform.up;
-        Vector2 direcaoDireita = transform.right;
-
-        Vector2 direcaoMovimento = (direcaoFrente * vert + direcaoDireita * hori).normalized;
-
-        if (direcaoMovimento != Vector2.zero)
+        // Calcula velocidade final
+        float velocidadeAtual = velocidade;
+        if (sprintando && est.estaminaValor > 0)
         {
-            rb.MovePosition(rb.position + direcaoMovimento * velocidade * 1f * Time.fixedDeltaTime);
-            if(state != PLAYBACK_STATE.PLAYING) PlayMusic();
-        }
-        else
-        {
-            StopMusic();
+            velocidadeAtual *= multiplicadorSprint;
+            est.mudancaEstamina(Time.fixedDeltaTime * gastoEstPorSegundo); 
         }
 
-        if (Input.GetKeyDown(KeyCode.LeftControl) && gastoEst <= estamina.estaminaValor)
-        {
-            velocidade *= multiplicadorSpeed;
-            est.mudancaEstamina(gastoEst);
-            StartCoroutine(cooldownSprint());
-        }
-    }
-
-    IEnumerator cooldownSprint()
-    {
-        yield return new WaitForSeconds(5);
-        velocidade /= multiplicadorSpeed;
-    }
-
-    public void PlayMusic()
-    {
-        musicInstance.start();
-    }
-
-    public void StopMusic()
-    {
-        musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // ou .IMMEDIATE
+        // Movimento físico
+        rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
     }
 }

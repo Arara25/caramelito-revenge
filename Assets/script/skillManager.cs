@@ -6,17 +6,18 @@ using UnityEngine.UIElements;
 
 public class skillManager : MonoBehaviour
 {
-    estamina est;
+    public estamina est;
     ArmaOBJ gunCtrl;
     public GameObject latido;
     public float forca;
     public GameObject target;
     Vector2 direcao;
     float angulo;
+    
 
     void Start()
     {
-        est = GetComponent<estamina>();
+        //est = GetComponent<estamina>();
     }
 
     // Update is called once per frame
@@ -24,11 +25,11 @@ public class skillManager : MonoBehaviour
     {
         direcao = target.transform.position - transform.position;
         angulo = Mathf.Atan2(direcao.y, direcao.x) * Mathf.Rad2Deg;
-        if (Input.GetKeyDown(KeyCode.Mouse0) && gunCtrl.skillCost <= estamina.estaminaValor)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && gunCtrl.skillCost <= est.estaminaValor)
         {
             est.mudancaEstamina(gunCtrl.skillCost);
         }
-        if (Input.GetKeyDown(KeyCode.E) && latido.GetComponent<latidoSkill>().costEst <= estamina.estaminaValor)
+        if (Input.GetKeyDown(KeyCode.E) && latido.GetComponent<latidoSkill>().costEst <= est.estaminaValor)
         {
             persongemSkill(latido);
             est.mudancaEstamina(latido.GetComponent<latidoSkill>().costEst);

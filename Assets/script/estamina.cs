@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class estamina : MonoBehaviour
 {
-    public static float estaminaValor = 20;
+    public float estaminaValor = 20;
     public Image barraEstamina;
     float estaminaValorReserva;
     public float recoverValor;
