@@ -6289,7 +6289,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 669806395}
   m_FillRect: {fileID: 669806394}
   m_HandleRect: {fileID: 0}
   m_Direction: 0
@@ -7462,7 +7462,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 329878134}
   m_FillRect: {fileID: 329878133}
   m_HandleRect: {fileID: 0}
   m_Direction: 0
@@ -12423,11 +12423,10 @@ GameObject:
   - component: {fileID: 1498901918}
   - component: {fileID: 1498901923}
   - component: {fileID: 1498901922}
-  - component: {fileID: 1498901924}
-  - component: {fileID: 1498901925}
   - component: {fileID: 1498901926}
   - component: {fileID: 1498901927}
-  - component: {fileID: 1498901928}
+  - component: {fileID: 1498901929}
+  - component: {fileID: 1498901930}
   m_Layer: 8
   m_Name: player
   m_TagString: Player
@@ -12578,36 +12577,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &1498901924
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498901917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54f06a038c9852a43be3732b1bfd989d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  est: {fileID: 0}
-  latido: {fileID: 6648051327634296123, guid: 8ac0eb60739037448b85fa98ef4daeec, type: 3}
-  forca: 200
-  target: {fileID: 1794946149}
---- !u!114 &1498901925
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498901917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0276d94e69339c147ae69a36bcac9233, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vidaBase: 150
-  vida: 0
 --- !u!70 &1498901926
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -12657,7 +12626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spriteRenderer: {fileID: 0}
   offset: -10
---- !u!114 &1498901928
+--- !u!114 &1498901929
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12666,17 +12635,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 1498901917}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c474cfe07bbfa5c489cdcba2691b9ea9, type: 3}
+  m_Script: {fileID: 11500000, guid: 443361282f4b423489e4e1a91d3627df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slider: {fileID: 694075421}
+  vidaMax: 150
+  vidaAtual: 0
+--- !u!114 &1498901930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498901917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687c79802adde264ebe01b42dd15ee94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   velocidade: 5
-  multiplicadorSprint: 2
-  gastoEstPorSegundo: 5
+  slider: {fileID: 615460405}
   valorEstMax: 50
   valorEstAtual: 0
-  slider: {fileID: 615460405}
-  sprintando: 1
-  gastoEst: 5
+  multiplicadorSprint: 2
+  gastoEstPorSegundo: 5
+  sprintando: 0
+  recuperacaoSegundos: 3
   musicEventPath: 
 --- !u!1 &1504056232
 GameObject:
@@ -16985,7 +16969,7 @@ MonoBehaviour:
   enemies:
   - {fileID: 11400000, guid: 1156af89f95e6604185a22b3b6b346b1, type: 2}
   - {fileID: 11400000, guid: 51d5b5b6a5a7de34c8b8bfeb896b059c, type: 2}
-  intervaloSpawn: 1
+  intervaloSpawn: 5
   rangeSpawnX: 15
   rangeSpawnY: 15
 --- !u!114 &1928553586
@@ -16995,7 +16979,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928553583}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a229ac14ac2593242996a6d6b408c4be, type: 3}
   m_Name: 
@@ -17008,7 +16992,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928553583}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d870a88ae208762479cd08d90d1f190d, type: 3}
   m_Name: 

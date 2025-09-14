@@ -29,6 +29,14 @@ public class playerAtributos : MonoBehaviour
     public void hitVida(int dano)
     {
         vidaAtual -= dano;
+
+        if (vidaAtual < 0)
+        {
+            vidaAtual = 0;
+        }
+
+        slider.value = vidaAtual;
+
     }
 
 }

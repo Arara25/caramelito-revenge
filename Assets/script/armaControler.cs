@@ -28,11 +28,11 @@ public class armaControle : MonoBehaviour
 
     public List<GameObject> armas = new List<GameObject>();
     Coroutine disparando;
-    skillManager skill;
+    //skillManager skill;
 
     void Start()
     {
-        skill = GetComponentInParent<skillManager>();
+        //skill = GetComponentInParent<skillManager>();
         canoArma = transform.GetChild(0).gameObject;
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = transform.parent.gameObject;
@@ -76,7 +76,7 @@ public class armaControle : MonoBehaviour
         {
             armaEquipada = armas[i];
             gameObject.GetComponent<SpriteRenderer>().sprite = armas[i].GetComponent<arma>().ArmaObj.armaSprite;
-            skill.tradeGun(armas[i].GetComponent<arma>().ArmaObj);
+            //skill.tradeGun(armas[i].GetComponent<arma>().ArmaObj);
             var obj = armaEquipada.GetComponent<arma>().ArmaObj;
             danoEquipado = obj.dano;
             fireRateEquipado = obj.fireRate;
