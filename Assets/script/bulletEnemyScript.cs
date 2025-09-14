@@ -12,8 +12,7 @@ public class bulletEnemyScript : MonoBehaviour
 
     private void Start()
     {
-        dano = 2;
-        Invoke("autoDestruction", 5);
+        Invoke("autoDestruction", 3);
     }
 
     private void FixedUpdate()
@@ -22,8 +21,8 @@ public class bulletEnemyScript : MonoBehaviour
 
         if (playerHit.collider != null)
         {
-            playerVida player = playerHit.collider.GetComponent<playerVida>();
-            player.hitVida(dano);
+            playerAtributos playerAt = playerHit.collider.GetComponent<playerAtributos>();
+            playerAt.hitVida(dano);
             autoDestruction();
         }
 

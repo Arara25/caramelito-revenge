@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     public EnemyOBJ enemyOBJ;
     public GameObject bullet;
     public float forca;
+    public float tempoTiro;
 
     [Header("Componentes")]
     private Rigidbody2D rb;
@@ -39,7 +40,7 @@ public class Enemy : MonoBehaviour
         speedBase = enemyOBJ.velocidade;
         speed = speedBase;
         tempoUltimoTiro = Time.time;
-        if(enemyOBJ.atirador)InvokeRepeating("Atirar", 0, .5f);
+        if(enemyOBJ.atirador)InvokeRepeating("Atirar", 0, 2f);
     }
 
     void Update()
