@@ -2,21 +2,35 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.SearchService;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+
 
 public class gameManager : MonoBehaviour
 {
     [Header("Pausa Menu")]
     public GameObject mapa;
     public bool mapaAberto;
-    
+
+    [Header("Config Derrota")]
+    public string cenaDerrota;
+    chamarCenas carregarCenaScript;
+
+
+    [Header("Status do Player")]
+    public playerAtributos playerAtributos;
+
+    private void Start()
+    {
+        
+        carregarCenaScript = FindObjectOfType<chamarCenas>();
+    }
 
     private void Update()
     {
-        abrirPausa();
+        AbrirPausa();
+        ChamarDerrota();
     }
     
-    public void abrirPausa()
+    public void AbrirPausa()
     {
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.M))
         {
@@ -38,5 +52,13 @@ public class gameManager : MonoBehaviour
                 mapaAberto =false;
             }
         }
+    }
+
+    public void ChamarDerrota()
+    {
+        if (playerAtributos.vidaAtual <= 0)
+        {
+            carregarCenaScript.CarregarCena(cenaDerrota);
+        }  
     }
 }

@@ -9,6 +9,8 @@ public class playerAtributos : MonoBehaviour
     public Slider slider;
     public int vidaMax;
     public int vidaAtual;
+
+    
     
 
     // Start is called before the first frame update
@@ -18,6 +20,8 @@ public class playerAtributos : MonoBehaviour
 
         slider.maxValue = vidaMax; 
         slider.value = vidaAtual;
+
+        
     }
 
     // Update is called once per frame
@@ -33,6 +37,7 @@ public class playerAtributos : MonoBehaviour
         if (vidaAtual < 0)
         {
             vidaAtual = 0;
+            
         }
 
         slider.value = vidaAtual;

@@ -2,7 +2,7 @@
 - Project name: caramelito
 - Unity version: Unity 2022.3.62f1
 - Active game object:
-  - Name: slider_Estamina
+  - Name: gameManager
   - Tag: Untagged
-  - Layer: UI
+  - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
