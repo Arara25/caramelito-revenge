@@ -21,6 +21,8 @@ public class bulletScript : MonoBehaviour
         {
             Enemy enemy = enemyHit.collider.GetComponent<Enemy>();
             enemy.vidaManager(dano);
+            enemy.gameObject.GetComponent<DamageFlash>().Flash();
+            autoDestruction();
         }
 
         RaycastHit2D obstacleHit = Physics2D.Raycast(transform.position, transform.forward, .5f, obstacleMask);

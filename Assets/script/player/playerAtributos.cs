@@ -33,7 +33,7 @@ public class playerAtributos : MonoBehaviour
     public void hitVida(int dano)
     {
         vidaAtual -= dano;
-
+        GetComponent<DamageFlash>().Flash();
         if (vidaAtual < 0)
         {
             vidaAtual = 0;

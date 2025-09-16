@@ -6,7 +6,7 @@ public class armaControle : MonoBehaviour
 {
     [Header("---Componentes/Objetos---")]
     public GameObject bullet;
-    public GameObject target;
+    
     public GameObject armaEquipada;
     public GameObject canoArma;
     public SpriteRenderer spriteRenderer;
@@ -44,13 +44,14 @@ public class armaControle : MonoBehaviour
 
     void Update()
     {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        target.transform.position = mousePos;
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        
+       
 
         //mantendo sempre a arma na frente do player
         spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
         
-        direcao = target.transform.position - transform.position;
+        direcao = mousePos - transform.position;
         float angulo = Mathf.Atan2(direcao.y, direcao.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angulo);
 

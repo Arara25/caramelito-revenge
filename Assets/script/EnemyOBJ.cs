@@ -9,4 +9,11 @@ public class EnemyOBJ : ScriptableObject
     public Sprite mao;
     public bool atirador;
     public float velocidade;
+    public Vector3 weaponPos;
+    [Header("Dados para os atiradores")]
+    public float rangeRadius;
+    public float fireRate;
+    public Vector3 barrelPos;
+
+
 }

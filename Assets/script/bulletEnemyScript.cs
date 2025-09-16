@@ -23,6 +23,7 @@ public class bulletEnemyScript : MonoBehaviour
         {
             playerAtributos playerAt = playerHit.collider.GetComponent<playerAtributos>();
             playerAt.hitVida(dano);
+            playerAt.gameObject.GetComponent<DamageFlash>().Flash();
             autoDestruction();
         }
 
