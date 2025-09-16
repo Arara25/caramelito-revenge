@@ -1,11 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor.SearchService;
 using UnityEngine;
 
 
 public class gameManager : MonoBehaviour
 {
+    [Header("Cronometro")]
+    public float timer;
+    public TextMeshProUGUI timerTexto;
+
     [Header("Pausa Menu")]
     public GameObject mapa;
     public bool mapaAberto;
@@ -28,8 +33,13 @@ public class gameManager : MonoBehaviour
     {
         AbrirPausa();
         ChamarDerrota();
+
+        timer -= Time.deltaTime;
+        AtualizarUICronometro();
+
+
     }
-    
+
     public void AbrirPausa()
     {
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.M))
@@ -60,5 +70,12 @@ public class gameManager : MonoBehaviour
         {
             carregarCenaScript.CarregarCena(cenaDerrota);
         }  
+    }
+
+    public void AtualizarUICronometro()
+    {
+        int minutos = Mathf.FloorToInt(timer / 60);
+        int segundos = Mathf.FloorToInt(timer % 60);
+        timerTexto.text = string.Format("{0:00}:{1:00}", minutos, segundos);
     }
 }
