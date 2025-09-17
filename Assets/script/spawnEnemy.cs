@@ -13,37 +13,37 @@ public class spawnEnemy : MonoBehaviour
     public string[] sides;
     public Camera mainCam;
     public Vector2 CameraSize;
-    
+    public gameManager gameManager;
     
     void Start()
     {
-        spawnInimigos();
-        sides = new string[] { "left, right, up, down" };
+        StartCoroutine("startSpawn");
+        gameManager.GetComponent<gameManager>();
+       
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.P)){
-            spawnInimigos();
+       
+        
+        CameraSize = new Vector3 (mainCam.aspect * mainCam.orthographicSize, mainCam.orthographicSize, 0);
+        if (gameManager.timer < -120)
+        {
+            intervaloSpawn = 1f;
         }
-        
-        CameraSize = new Vector2 (mainCam.aspect * mainCam.orthographicSize, mainCam.orthographicSize);
-        
     }
 
     void spawnInimigos()
     {
 
-        float posiY = Random.Range(-rangeSpawnY,rangeSpawnY);
-        float posiX = Random.Range(-rangeSpawnX, rangeSpawnX);
-        Vector3 spawnPosi = new Vector3(posiX, posiY, 0);
+        Vector2 spawnPosi = RandomizeSpawn(RandomizeSide());
         int enemyV = Random.Range(0, enemies.Count);
 
         GameObject inimigo = Instantiate(enemy, spawnPosi, Quaternion.identity);
         inimigo.GetComponent<Enemy>().enemyOBJ = enemies[enemyV];
         inimigo.GetComponent<EnemyAI>().enemyOBJ = enemies[enemyV];
-
+        
         Invoke("spawnInimigos", intervaloSpawn);
     }
 
@@ -51,7 +51,33 @@ public class spawnEnemy : MonoBehaviour
     {
         int sideIndex = Random.Range(0, sides.Length-1);
         string sideChosen = sides[sideIndex];
+        
         return sideChosen;
 
+    }
+
+   public Vector2 RandomizeSpawn(string side)
+    {
+
+        Vector2 spawnLocation = Vector2.zero;
+        Dictionary<string, Vector2> basePosition = new Dictionary<string, Vector2>();
+        basePosition.Add("right", new Vector2(1,0));
+        basePosition.Add("left", new Vector2(-1,0));
+        basePosition.Add("up", new Vector2(0, 1));
+        basePosition.Add("down", new Vector2(0, -1));
+        Vector2 spawnSide = basePosition[side];
+        Vector2 spawnOffset = spawnSide * 2;
+        Vector2 pos = mainCam.transform.position;
+        Vector3 spawnArea = (CameraSize * spawnSide) + pos + spawnOffset;
+        if (spawnSide.x == 0) spawnLocation = new Vector2(spawnArea.x + Random.Range(-10f, 10f), spawnArea.y);
+        if (spawnSide.y == 0) spawnLocation = new Vector2(spawnArea.x, spawnArea.y + Random.Range(-10f, 10f));
+        return spawnLocation;
+
+    }
+
+    IEnumerator startSpawn()
+    {
+        yield return new WaitForSeconds(5f);
+        spawnInimigos();
     }
 }

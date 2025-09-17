@@ -11,4 +11,7 @@ public class ArmaOBJ : ScriptableObject
     public bool auto;
     public int numProjeteis;
     public float fireRate;
+
+    public Vector3 gunPosition;
+    public Vector3 barrelPosition;
 }

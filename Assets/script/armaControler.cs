@@ -35,7 +35,7 @@ public class armaControle : MonoBehaviour
         //skill = GetComponentInParent<skillManager>();
         canoArma = transform.GetChild(0).gameObject;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        player = transform.parent.gameObject;
+        player = transform.root.gameObject;
         if (armas.Count > 0)
         {
             EquipaArma(0);
@@ -48,20 +48,18 @@ public class armaControle : MonoBehaviour
         
        
 
-        //mantendo sempre a arma na frente do player
-        spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+       
         
+       
         direcao = mousePos - transform.position;
-        float angulo = Mathf.Atan2(direcao.y, direcao.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, angulo);
-
-        transform.localScale = angulo > 90 || angulo < -90 ? new Vector3(1,-1,1): new Vector3(1, 1, 1);
         
-        player.GetComponent<SpriteRenderer>().flipX = angulo > 90 || angulo < -90 ? true : false;
 
         if (Input.GetKeyDown(KeyCode.Alpha1)) EquipaArma(0);
         else if (Input.GetKeyDown(KeyCode.Alpha2)) EquipaArma(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
+        //mantendo sempre a arma na frente do player
+        spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+        Debug.Log(player.GetComponent<SpriteRenderer>().sortingOrder + 1);
     }
 
     private void FixedUpdate()
@@ -84,6 +82,9 @@ public class armaControle : MonoBehaviour
             autoEquipado = obj.auto;
             numProjeteis = obj.numProjeteis;
             podeDisparar = true;
+            transform.localPosition = obj.gunPosition;
+            canoArma.transform.localPosition = obj.barrelPosition;
+            spriteRenderer = GetComponent<SpriteRenderer>();
             disparando = StartCoroutine(disparo(numProjeteis));
         }
     }

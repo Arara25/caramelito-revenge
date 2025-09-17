@@ -18,3 +18,5 @@ MonoBehaviour:
   auto: 0
   numProjeteis: 3
   fireRate: 0.4
+  gunPosition: {x: 0.177, y: -0.105, z: 0}
+  barrelPosition: {x: 0.316, y: 0.24, z: 0}
