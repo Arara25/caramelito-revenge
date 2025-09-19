@@ -15369,7 +15369,7 @@ MonoBehaviour:
   - right
   mainCam: {fileID: 1936633123}
   CameraSize: {x: 0, y: 0}
-  gameManager: {fileID: 0}
+  gameManager: {fileID: 1928553588}
 --- !u!114 &1928553586
 MonoBehaviour:
   m_ObjectHideFlags: 0

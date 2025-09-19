@@ -44,26 +44,13 @@ public class armaControle : MonoBehaviour
 
     void Update()
     {
-        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        
-       
-
-       
-        
-       
-        direcao = mousePos - transform.position;
-        
-
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);      
+        direcao = mousePos - transform.position;      
         if (Input.GetKeyDown(KeyCode.Alpha1)) EquipaArma(0);
         else if (Input.GetKeyDown(KeyCode.Alpha2)) EquipaArma(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
         //mantendo sempre a arma na frente do player
         spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
-        Debug.Log(player.GetComponent<SpriteRenderer>().sortingOrder + 1);
-    }
-
-    private void FixedUpdate()
-    {
         
     }
 

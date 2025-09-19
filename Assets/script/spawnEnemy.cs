@@ -18,7 +18,7 @@ public class spawnEnemy : MonoBehaviour
     void Start()
     {
         StartCoroutine("startSpawn");
-        gameManager.GetComponent<gameManager>();
+        
        
     }
 
