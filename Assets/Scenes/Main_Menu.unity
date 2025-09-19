@@ -2787,7 +2787,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 35f0e48b4616b494981bf716871ebbbe, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8de6516b9c79947429f9962c02c6596b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3847,7 +3847,6 @@ RectTransform:
   m_Children:
   - {fileID: 1581317475}
   - {fileID: 1657666803}
-  - {fileID: 1513207053}
   - {fileID: 931017347}
   - {fileID: 1574441529}
   m_Father: {fileID: 81240578}
@@ -3870,7 +3869,7 @@ GameObject:
   - component: {fileID: 1513207055}
   - component: {fileID: 1513207054}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: profile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3888,11 +3887,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497966708}
+  m_Father: {fileID: 1657666803}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5.4, y: 127.2}
+  m_AnchoredPosition: {x: 10, y: 0}
   m_SizeDelta: {x: 195.5351, y: 156.8462}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1513207054
@@ -3930,7 +3929,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1a9cbd6fb365ca84489ecd1ddc96217f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c379f54dea2499441ad96689a48176d9, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4199,14 +4198,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8020648, g: 0.8020648, b: 0.8020648, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ecb5771b74ca4084cb7392ad74f6af11, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8a03a135c96e5854cb4f20580019b89d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4371,7 +4370,7 @@ GameObject:
   - component: {fileID: 1657666804}
   - component: {fileID: 1657666806}
   m_Layer: 5
-  m_Name: Image
+  m_Name: img_bg_profile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4388,7 +4387,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1513207053}
   m_Father: {fileID: 1497966708}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
