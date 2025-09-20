@@ -1,6 +1,8 @@
 using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +10,7 @@ public class MovimentacaoPlayer : MonoBehaviour
 {
     [Header("Movimento")]
     public float velocidade = 5f;
+    public string side;
 
 
     [Header("Estamina Atributos")]
@@ -24,6 +27,8 @@ public class MovimentacaoPlayer : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 movimento;
 
+    [Header("Components")]
+    public Animator anim;
 
 
     [Header("FMOD")]
@@ -31,6 +36,9 @@ public class MovimentacaoPlayer : MonoBehaviour
     private EventInstance musicInstance;
     private bool passosTocando = false;
 
+
+    Dictionary<string, int> moveIndex = new Dictionary<string, int>();
+    
 
     void Awake()
     {
@@ -40,15 +48,27 @@ public class MovimentacaoPlayer : MonoBehaviour
             slider.maxValue = valorEstMax;
             slider.value = valorEstAtual;
         }
+        
     }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        musicInstance = RuntimeManager.CreateInstance(musicEventPath);
+        anim = GetComponent<Animator>();
+        moveIndex["up"] = 0;
+        moveIndex["down"] = 1;
+        moveIndex["side"] = 2;
+        anim.SetBool("moving", true);
+        musicInstance = RuntimeManager.CreateInstance(musicEventPath);        
 
     }
 
+    public void Update()
+    {
+        side = GetSide();
+        anim.SetInteger("move index", moveIndex[side]);
+       
+    }
     void FixedUpdate()
     {
         float hori = Input.GetAxisRaw("Horizontal");
@@ -111,13 +131,21 @@ public class MovimentacaoPlayer : MonoBehaviour
             }
         }
 
-
-
-
-
-
     }
 
+    private string GetSide()
+    {
+        gunrotation gunRotation = GetComponentInChildren<gunrotation>();
+        float rot = gunRotation.angulo;
+        string side = "up";
+        Vector2 dirToMouse = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position;
+        if (rot > 45 && rot < 135) side = "up";
+        else if (rot > -135 && rot < -45) side = "down";
+        else side = "side";  
+        if (side.Equals("side") && dirToMouse.x < 0) GetComponent<SpriteRenderer>().flipX = true;
+        else GetComponent<SpriteRenderer>().flipX = false;
+        return side;
+    }
 
 
 

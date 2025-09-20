@@ -50,7 +50,8 @@ public class armaControle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha2)) EquipaArma(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
         //mantendo sempre a arma na frente do player
-        spriteRenderer.sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+        spriteRenderer.sortingOrder = player.gameObject.GetComponent<MovimentacaoPlayer>().side.Equals("up") ? player.GetComponent<SpriteRenderer>().sortingOrder - 1 : player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+           
         
     }
 

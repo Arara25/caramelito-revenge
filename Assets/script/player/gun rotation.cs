@@ -6,6 +6,7 @@ public class gunrotation : MonoBehaviour
 {
     private Vector3 dir;
     private GameObject player;
+    public float angulo;
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player"); 
@@ -16,12 +17,12 @@ public class gunrotation : MonoBehaviour
     {
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         dir = mousePos - transform.position;
-        float angulo = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        angulo = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angulo);
 
         transform.localScale = angulo > 90 || angulo < -90 ? new Vector3(1, -1, 1) : new Vector3(1, 1, 1);
 
-        player.GetComponent<SpriteRenderer>().flipX = angulo > 90 || angulo < -90 ? true : false;
+        
         player.GetComponent<SpriteRenderer>().sortingOrder = player.GetComponent<SpriteRenderer>().sortingOrder + 1;
     }
 }
