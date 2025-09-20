@@ -34,6 +34,10 @@ public class gameManagerMenus : MonoBehaviour
             {
                 opcoes.SetActive(true); // Abre o menu
                 opcoesAberto = true;
+                if (opcoes.activeInHierarchy == true)
+                {
+                opcoesAberto = true;
+                }
             }
     }
 
