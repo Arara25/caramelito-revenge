@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.SearchService;
+//using UnityEditor.SearchService;
 using UnityEngine;
 
 
@@ -25,7 +25,7 @@ public class gameManager : MonoBehaviour
 
     private void Start()
     {
-        
+        Time.timeScale = 1;
         carregarCenaScript = FindObjectOfType<chamarCenas>();
     }
 
@@ -68,7 +68,7 @@ public class gameManager : MonoBehaviour
     {
         if (playerAtributos.vidaAtual <= 0)
         {
-            carregarCenaScript.CarregarCena(cenaDerrota);
+            carregarCenaScript.CarregarCena("Main_Menu");
         }  
     }
 

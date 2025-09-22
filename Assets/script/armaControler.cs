@@ -28,11 +28,11 @@ public class armaControle : MonoBehaviour
 
     public List<GameObject> armas = new List<GameObject>();
     Coroutine disparando;
-    //skillManager skill;
+    
 
     void Start()
     {
-        //skill = GetComponentInParent<skillManager>();
+        
         canoArma = transform.GetChild(0).gameObject;
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = transform.root.gameObject;
@@ -50,7 +50,7 @@ public class armaControle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha2)) EquipaArma(1);
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
         //mantendo sempre a arma na frente do player
-        spriteRenderer.sortingOrder = player.gameObject.GetComponent<MovimentacaoPlayer>().side.Equals("up") ? player.GetComponent<SpriteRenderer>().sortingOrder - 1 : player.GetComponent<SpriteRenderer>().sortingOrder + 1;
+        spriteRenderer.sortingOrder = player.gameObject.GetComponent<MovimentacaoPlayer>().side.Equals("up") ? player.GetComponent<SpriteRenderer>().sortingOrder - 3 : player.GetComponent<SpriteRenderer>().sortingOrder + 3;
            
         
     }
@@ -65,20 +65,25 @@ public class armaControle : MonoBehaviour
             gameObject.GetComponent<SpriteRenderer>().sprite = armas[i].GetComponent<arma>().ArmaObj.armaSprite;
             //skill.tradeGun(armas[i].GetComponent<arma>().ArmaObj);
             var obj = armaEquipada.GetComponent<arma>().ArmaObj;
+            AudioManager.Instance.PlaySFX(obj.switchSound, 1f);
             danoEquipado = obj.dano;
             fireRateEquipado = obj.fireRate;
             autoEquipado = obj.auto;
             numProjeteis = obj.numProjeteis;
-            podeDisparar = true;
+            
             transform.localPosition = obj.gunPosition;
             canoArma.transform.localPosition = obj.barrelPosition;
             spriteRenderer = GetComponent<SpriteRenderer>();
             disparando = StartCoroutine(disparo(numProjeteis));
+            
         }
     }
 
     IEnumerator disparo(int numProjeteis)
     {
+        podeDisparar = true;
+        yield return new WaitForSeconds(fireRateEquipado);
+
         while (podeDisparar)
         {
             if (numProjeteis > 1)
@@ -103,6 +108,7 @@ public class armaControle : MonoBehaviour
                     bala.GetComponent<Rigidbody2D>().AddForce(direcaoRotacionada * forca);
                     
                 }
+                AudioManager.Instance.PlaySFX(armaEquipada.GetComponent<arma>().ArmaObj.shotAudio, .3f);
             }
             else
             {
@@ -112,7 +118,7 @@ public class armaControle : MonoBehaviour
                     GameObject bala = Instantiate(bullet, canoArma.transform.position, Quaternion.identity);
                     bala.GetComponent<bulletScript>().dano = danoEquipado;
                     bala.GetComponent<Rigidbody2D>().AddForce(direcao.normalized * forca);
-                    
+                    AudioManager.Instance.PlaySFX(armaEquipada.GetComponent<arma>().ArmaObj.shotAudio, .2f);
                 }
             }
             yield return new WaitForSeconds(fireRateEquipado);

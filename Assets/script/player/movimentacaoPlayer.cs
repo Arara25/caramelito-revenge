@@ -2,7 +2,7 @@ using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Tilemaps;
+//using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,8 +34,11 @@ public class MovimentacaoPlayer : MonoBehaviour
     [Header("FMOD")]
     public string musicEventPath;
     private EventInstance musicInstance;
+    [SerializeField] private EventReference stepSFX;
     private bool passosTocando = false;
-
+    private EventInstance stepsInstance;
+    private float stepTimer;
+    private float stepInterval;
 
     Dictionary<string, int> moveIndex = new Dictionary<string, int>();
     
@@ -59,8 +62,9 @@ public class MovimentacaoPlayer : MonoBehaviour
         moveIndex["down"] = 1;
         moveIndex["side"] = 2;
         anim.SetBool("moving", true);
+        stepsInstance = AudioManager.Instance.CreateEventInstance(AudioManager.Instance.stepSFX);
         musicInstance = RuntimeManager.CreateInstance(musicEventPath);        
-
+        
     }
 
     public void Update()
@@ -82,7 +86,7 @@ public class MovimentacaoPlayer : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftShift) && valorEstAtual > 0f)
         {
             sprintando = true;
-
+            stepInterval = .25f;
             float gasto = gastoEstPorSegundo * Time.deltaTime;
             valorEstAtual -= gasto;
             valorEstAtual = Mathf.Clamp(valorEstAtual, 0, valorEstMax);
@@ -97,7 +101,7 @@ public class MovimentacaoPlayer : MonoBehaviour
         else
         {
             sprintando = false;
-
+            stepInterval = .4f;
             if (valorEstAtual < valorEstMax)
             {
                 float recuperacao = recuperacaoSegundos * Time.deltaTime;
@@ -115,20 +119,18 @@ public class MovimentacaoPlayer : MonoBehaviour
 
         // Som de passos
         if (movimento != Vector2.zero)
-        {
-            if (!passosTocando)
+        {        
+            stepTimer -= Time.deltaTime;
+            if (stepTimer < 0)
             {
-                musicInstance.start();
-                passosTocando = true;
+                AudioManager.Instance.PlayOneShot(stepSFX, transform.position);
+                stepTimer = stepInterval;
             }
         }
         else
-        {
-            if (passosTocando)
-            {
-                musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-                passosTocando = false;
-            }
+        {           
+ 
+                stepTimer = 0;
         }
 
     }

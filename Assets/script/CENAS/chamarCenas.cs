@@ -17,4 +17,6 @@ public class chamarCenas : MonoBehaviour
             Debug.LogWarning("Nenhuma cena definida para carregar.");
         }
     }
+
+   
 }

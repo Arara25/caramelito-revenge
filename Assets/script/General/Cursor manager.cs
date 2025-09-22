@@ -18,5 +18,6 @@ public class Cursormanager : MonoBehaviour
     void Update()
     {
         Cursor.SetCursor(cursorTexture, cursorHotspotMiddle, CursorMode.Auto);
+        
     }
 }

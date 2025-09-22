@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.SearchService;
+//using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -21,8 +21,25 @@ public class gameManagerMenus : MonoBehaviour
 
     [Header("Selecionados")]
     private  GameObject sinal;
-    
 
+
+    [Header("Sons dos botões")]
+    public AudioSource audioSource;
+    public AudioClip clickSound;
+    
+    private void Start()
+    {
+        //Voltando o cursor ao normal, caso o player saia do jogo
+        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+
+        //Colocando o som de click em todos os botões da cena
+        Button[] btns = FindObjectsOfType<Button>();
+        foreach(Button btn in btns)
+        {
+            btn.onClick.AddListener(() => PlayClickSound());
+        }
+
+    }
     public void IniciarJogo()
     {
         SceneManager.LoadScene(play);
@@ -104,4 +121,8 @@ public class gameManagerMenus : MonoBehaviour
 
     }
 
+    public void PlayClickSound()
+    {
+        if (audioSource != null && clickSound != null) audioSource.PlayOneShot(clickSound);
+    }
 }

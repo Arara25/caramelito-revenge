@@ -306,6 +306,8 @@ MonoBehaviour:
   audioJanela: {fileID: 1047469822}
   idiomas: {fileID: 1130126791}
   creditos: {fileID: 537961958}
+  audioSource: {fileID: 76452475}
+  clickSound: {fileID: 8300000, guid: 9ba3d087c3cb2cd48bc8015fce6b1ba9, type: 3}
 --- !u!82 &76452475
 AudioSource:
   m_ObjectHideFlags: 0
@@ -450,7 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
