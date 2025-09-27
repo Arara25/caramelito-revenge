@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -42,6 +43,15 @@ public class playerAtributos : MonoBehaviour
 
         slider.value = vidaAtual;
 
+    }
+
+    public void HealPlayer(int healAmount)
+    {
+
+         vidaAtual += healAmount;
+        if (vidaAtual > vidaMax) vidaAtual = vidaMax;
+
+        slider.value = vidaAtual;
     }
 
 }
