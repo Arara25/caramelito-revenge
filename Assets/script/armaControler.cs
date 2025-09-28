@@ -19,6 +19,7 @@ public class armaControle : MonoBehaviour
     int danoEquipado;
     int numProjeteis;
     float fireRateEquipado;
+    float fireTimer;
     bool autoEquipado;
     bool podeDisparar = true;
     [Space(15)]
@@ -51,19 +52,34 @@ public class armaControle : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Alpha3)) EquipaArma(2);
         //mantendo sempre a arma na frente do player
         spriteRenderer.sortingOrder = player.gameObject.GetComponent<MovimentacaoPlayer>().side.Equals("up") ? player.GetComponent<SpriteRenderer>().sortingOrder - 3 : player.GetComponent<SpriteRenderer>().sortingOrder + 3;
-           
+
+        fireTimer += Time.deltaTime;
         
+    }
+
+    private void FixedUpdate()
+    {
+        
+        if (Input.GetMouseButton(0) && fireTimer > fireRateEquipado)
+        {
+            if (podeDisparar) Fire(numProjeteis);
+            fireTimer = 0;
+        }
+
+        
+
+
     }
 
     void EquipaArma(int i)
     {
-        podeDisparar = false;
-        if (disparando != null)StopCoroutine(disparando);
+        
+        
         if (i < armas.Count)
         {
             armaEquipada = armas[i];
             gameObject.GetComponent<SpriteRenderer>().sprite = armas[i].GetComponent<arma>().ArmaObj.armaSprite;
-            //skill.tradeGun(armas[i].GetComponent<arma>().ArmaObj);
+            
             var obj = armaEquipada.GetComponent<arma>().ArmaObj;
             AudioManager.Instance.PlaySFX(obj.switchSound, 1f);
             danoEquipado = obj.dano;
@@ -74,7 +90,7 @@ public class armaControle : MonoBehaviour
             transform.localPosition = obj.gunPosition;
             canoArma.transform.localPosition = obj.barrelPosition;
             spriteRenderer = GetComponent<SpriteRenderer>();
-            disparando = StartCoroutine(disparo(numProjeteis));
+            
             
         }
     }
@@ -125,5 +141,42 @@ public class armaControle : MonoBehaviour
         }
     }
 
+    public void Fire(int numProjeteis)
+    {
+        if (numProjeteis > 1)
+        {
+            float spreadAngle = 30f; // ângulo total do cone (em graus)
+            float angleStep = spreadAngle / (numProjeteis - 1);
+            float startAngle = -spreadAngle / 2f;
 
+            Vector2 direcaoBase = direcao.normalized;
+
+            for (int i = 0; i < numProjeteis; i++)
+            {
+                float angleOffset = startAngle + angleStep * i;
+                float angleRad = Mathf.Deg2Rad * angleOffset;
+                Vector2 direcaoRotacionada = new Vector2(
+                    direcaoBase.x * Mathf.Cos(angleRad) - direcaoBase.y * Mathf.Sin(angleRad),
+                    direcaoBase.x * Mathf.Sin(angleRad) + direcaoBase.y * Mathf.Cos(angleRad)
+                );
+
+                GameObject bala = Instantiate(bullet, canoArma.transform.position, Quaternion.identity);
+                bala.GetComponent<bulletScript>().dano = danoEquipado;
+                bala.GetComponent<Rigidbody2D>().AddForce(direcaoRotacionada * forca);
+
+            }
+            AudioManager.Instance.PlaySFX(armaEquipada.GetComponent<arma>().ArmaObj.shotAudio, .3f);
+        }
+        else
+        {
+
+            for (int i = 0; i < numProjeteis; i++)
+            {
+                GameObject bala = Instantiate(bullet, canoArma.transform.position, Quaternion.identity);
+                bala.GetComponent<bulletScript>().dano = danoEquipado;
+                bala.GetComponent<Rigidbody2D>().AddForce(direcao.normalized * forca);
+                AudioManager.Instance.PlaySFX(armaEquipada.GetComponent<arma>().ArmaObj.shotAudio, .2f);
+            }
+        }
+    }
 }
