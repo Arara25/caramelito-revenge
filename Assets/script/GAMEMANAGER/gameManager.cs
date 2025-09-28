@@ -68,7 +68,7 @@ public class gameManager : MonoBehaviour
     {
         if (playerAtributos.vidaAtual <= 0)
         {
-            carregarCenaScript.CarregarCena("Main_Menu");
+            carregarCenaScript.CarregarCena(cenaDerrota);
         }  
     }
 

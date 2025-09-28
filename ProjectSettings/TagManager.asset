@@ -7,6 +7,8 @@ TagManager:
   - enemy
   - mm
   - obstaculo
+  - botoesMenu
+  - botoesOpcoes
   layers:
   - Default
   - TransparentFX

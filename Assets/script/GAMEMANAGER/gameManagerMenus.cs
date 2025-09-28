@@ -9,6 +9,7 @@ public class gameManagerMenus : MonoBehaviour
 {
     [Header("Cenas")]
     public string play;
+    public string menu;
 
     [Header("Janelas")]
     public GameObject opcoes;
@@ -20,7 +21,7 @@ public class gameManagerMenus : MonoBehaviour
 
 
     [Header("Selecionados")]
-    private  GameObject sinal;
+    public  GameObject sinal;
 
 
     [Header("Sons dos botões")]
@@ -42,7 +43,14 @@ public class gameManagerMenus : MonoBehaviour
     }
     public void IniciarJogo()
     {
-        SceneManager.LoadScene(play);
+        LoadingScene.CarregarCena(play);
+
+        
+    }
+
+    public void VoltarMenu()
+    {
+        SceneManager.LoadScene(menu);
     }
 
     public void AbrirOpcoes()
@@ -107,12 +115,22 @@ public class gameManagerMenus : MonoBehaviour
     }
     public void FecharOpcoes()
     {
-        if (opcoes.activeInHierarchy == true && opcoesAberto == true)
+        if (opcoes.activeInHierarchy == true)
         {
-            FecharTodos();
-            opcoes.SetActive(false);
+            StartCoroutine(FecharOpcoesCoroutine());
         }
     }
+
+    private IEnumerator FecharOpcoesCoroutine()
+    {
+        
+        yield return new WaitForSeconds(1.5f);
+
+        FecharTodos(); 
+        opcoes.SetActive(false);
+    }
+
+
 
     public void FecharJogo()
     {
