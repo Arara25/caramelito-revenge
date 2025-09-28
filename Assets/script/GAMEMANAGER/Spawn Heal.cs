@@ -20,7 +20,7 @@ public class SpawnHeal : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        spawnSpeed += Time.deltaTime;
+        spawnTime += Time.deltaTime;
         if (spawnTime > spawnSpeed)
         {
             SpawnHealObject();

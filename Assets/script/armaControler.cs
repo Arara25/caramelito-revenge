@@ -124,4 +124,6 @@ public class armaControle : MonoBehaviour
             yield return new WaitForSeconds(fireRateEquipado);
         }
     }
+
+
 }
