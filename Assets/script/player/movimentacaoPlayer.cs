@@ -71,7 +71,7 @@ public class MovimentacaoPlayer : MonoBehaviour
     {
         side = GetSide();
         anim.SetInteger("move index", moveIndex[side]);
-       
+        slider.value = valorEstAtual;
     }
     void FixedUpdate()
     {
@@ -110,7 +110,7 @@ public class MovimentacaoPlayer : MonoBehaviour
 
             }
         }
-        slider.value = valorEstAtual;
+        
 
 
 
