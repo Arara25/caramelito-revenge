@@ -33,6 +33,7 @@ public class gameManager : MonoBehaviour
     {
         AbrirPausa();
         ChamarDerrota();
+        ChamarVitoria();
 
         timer -= Time.deltaTime;
         AtualizarUICronometro();
@@ -72,10 +73,17 @@ public class gameManager : MonoBehaviour
         }  
     }
 
+    public void ChamarVitoria()
+    {
+        if (timer < 0) carregarCenaScript.CarregarCena("Vitoria");
+    }
+
     public void AtualizarUICronometro()
     {
         int minutos = Mathf.FloorToInt(timer / 60);
         int segundos = Mathf.FloorToInt(timer % 60);
         timerTexto.text = string.Format("{0:00}:{1:00}", minutos, segundos);
     }
+
+
 }

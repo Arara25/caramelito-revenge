@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Derrota.unity
     guid: 2abe0ec3223b26d40a3035d1872a9c55
+  - enabled: 1
+    path: Assets/Scenes/Vitoria.unity
+    guid: b7019ce02589b0c4db7a7417436c0d76
   m_configObjects: {}

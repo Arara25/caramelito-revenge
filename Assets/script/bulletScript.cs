@@ -31,20 +31,6 @@ public class bulletScript : MonoBehaviour
 
     }
 
-
-
-
-    /*private void OnTriggerEnter2D(Collider2D coll)
-    {
-        if (coll.tag == "enemy")
-        {
-            coll.GetComponent<Enemy>().vidaManager(dano);
-            Destroy(gameObject);
-        }
-    }*/
-
-
-
     private void autoDestruction()
     {
         Destroy(gameObject);

@@ -7037,7 +7037,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -76.70006, y: -51.8}
+  m_AnchoredPosition: {x: -91.6, y: -53.8}
   m_SizeDelta: {x: 77, y: 36.0002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &615910471
@@ -7060,7 +7060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: d79cff0315599f04a8e95c4d34be649d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -11686,7 +11686,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &877794149
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16878,7 +16878,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 694075421}
-  vidaMax: 9700
+  vidaMax: 10
   vidaAtual: 0
 --- !u!114 &1498901930
 MonoBehaviour:
@@ -20330,8 +20330,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 98.46372, y: 29.274017}
-  m_SizeDelta: {x: 46.8728, y: 74.5483}
+  m_AnchoredPosition: {x: 97.5, y: 23.7}
+  m_SizeDelta: {x: 70.9674, y: 88.2236}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1804757253
 MonoBehaviour:
@@ -20353,7 +20353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 883ab323f0f6cdd4fb70db05e6c1eabe, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -51117,7 +51117,7 @@ PrefabInstance:
     - target: {fileID: 7563018502649935609, guid: 9922f000bde728043985936aae27f1dd, type: 3}
       propertyPath: musics.Array.data[0]
       value: 
-      objectReference: {fileID: 8300000, guid: b58d3ca01fd35874b8b5c410726b3248, type: 3}
+      objectReference: {fileID: 8300000, guid: a6d36dd92a6184a43b479167a3ea4255, type: 3}
     - target: {fileID: 7605425639028281528, guid: 9922f000bde728043985936aae27f1dd, type: 3}
       propertyPath: m_Name
       value: AudioManager

@@ -28,7 +28,7 @@ public class playerAtributos : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        slider.value = vidaAtual;
     }
 
     public void hitVida(int dano)
@@ -41,7 +41,7 @@ public class playerAtributos : MonoBehaviour
             
         }
 
-        slider.value = vidaAtual;
+        
 
     }
 
@@ -51,7 +51,7 @@ public class playerAtributos : MonoBehaviour
          vidaAtual += healAmount;
         if (vidaAtual > vidaMax) vidaAtual = vidaMax;
 
-        slider.value = vidaAtual;
+      
     }
 
 }
