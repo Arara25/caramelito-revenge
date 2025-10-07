@@ -18,10 +18,10 @@ public class armaControle : MonoBehaviour
     Vector2 direcao;
     int danoEquipado;
     int numProjeteis;
-    float fireRateEquipado;
-    float fireTimer;
+    public float fireRateEquipado;
+    public float fireTimer;
     bool autoEquipado;
-    bool podeDisparar = true;
+    public bool podeDisparar = true;
     [Space(15)]
 
 
