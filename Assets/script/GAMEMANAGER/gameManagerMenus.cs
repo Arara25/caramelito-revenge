@@ -17,6 +17,7 @@ public class gameManagerMenus : MonoBehaviour
     public GameObject audioJanela;
     public GameObject idiomas;
     public GameObject creditos;
+    public GameObject video;
 
 
 
@@ -64,6 +65,15 @@ public class gameManagerMenus : MonoBehaviour
                 opcoesAberto = true;
                 }
             }
+    }
+    public void AbrirVideo()
+    {
+        if (video.activeInHierarchy == false)
+        {
+            FecharTodos();
+            video.SetActive(true);
+
+        }
     }
 
     public void AparecerSinal(GameObject novoSinal)

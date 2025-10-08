@@ -241,6 +241,7 @@ MonoBehaviour:
   audioJanela: {fileID: 0}
   idiomas: {fileID: 0}
   creditos: {fileID: 0}
+  video: {fileID: 0}
   sinal: {fileID: 0}
   audioSource: {fileID: 0}
   clickSound: {fileID: 0}
@@ -301,7 +302,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6b86937158d1d56498b26fae0845a9c7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ae344772c9c7ae44bf5cd85a295a749, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -794,8 +795,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 10, y: 24.683}
-  m_SizeDelta: {x: 198.6078, y: 49.3669}
+  m_AnchoredPosition: {x: 5, y: -0.0000076294}
+  m_SizeDelta: {x: 213.0406, y: 44.2738}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1553137298
 MonoBehaviour:
