@@ -65,6 +65,19 @@ public class gameManager : MonoBehaviour
         }
     }
 
+    public void FecharPausa()
+    {
+        if (mapa.activeInHierarchy == true)
+        {
+            mapa.SetActive(false);
+           
+            Time.timeScale = 1f;
+            mapaAberto = false;
+
+            
+        }
+    }
+
     public void ChamarDerrota()
     {
         if (playerAtributos.vidaAtual <= 0)
