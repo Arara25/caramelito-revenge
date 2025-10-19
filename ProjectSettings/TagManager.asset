@@ -9,6 +9,9 @@ TagManager:
   - obstaculo
   - botoesMenu
   - botoesOpcoes
+  - LevelSelector
+  - AlleyExit
+  - Interactable
   layers:
   - Default
   - TransparentFX
@@ -19,7 +22,7 @@ TagManager:
   - obstaculo
   - inimigo
   - player
-  - 
+  - Interactable
   - 
   - 
   - 

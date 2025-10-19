@@ -20,4 +20,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Vitoria.unity
     guid: b7019ce02589b0c4db7a7417436c0d76
+  - enabled: 1
+    path: Assets/Scenes/HUB/Lobby.unity
+    guid: 251c6c88e18e54e428b6ef9874353f87
+  - enabled: 1
+    path: Assets/Scenes/HUB/Alley.unity
+    guid: 0db48cd649694124aa6b1b687cd6fa14
   m_configObjects: {}

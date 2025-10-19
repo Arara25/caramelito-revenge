@@ -29,7 +29,7 @@ public class MovimentacaoPlayer : MonoBehaviour
 
     [Header("Components")]
     public Animator anim;
-
+    
 
     [Header("FMOD")]
     public string musicEventPath;
@@ -58,6 +58,7 @@ public class MovimentacaoPlayer : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        
         moveIndex["up"] = 0;
         moveIndex["down"] = 1;
         moveIndex["side"] = 2;
@@ -71,7 +72,9 @@ public class MovimentacaoPlayer : MonoBehaviour
     {
         side = GetSide();
         anim.SetInteger("move index", moveIndex[side]);
-        slider.value = valorEstAtual;
+        
+        //slider.value = valorEstAtual;
+        
     }
     void FixedUpdate()
     {
@@ -148,6 +151,9 @@ public class MovimentacaoPlayer : MonoBehaviour
         else GetComponent<SpriteRenderer>().flipX = false;
         return side;
     }
+
+
+   
 
 
 
