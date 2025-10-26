@@ -93,6 +93,7 @@ public class MovimentacaoPlayer : MonoBehaviour
             float gasto = gastoEstPorSegundo * Time.deltaTime;
             valorEstAtual -= gasto;
             valorEstAtual = Mathf.Clamp(valorEstAtual, 0, valorEstMax);
+            slider.value = valorEstAtual;
 
             if (valorEstAtual > 0f)
             {
@@ -104,12 +105,13 @@ public class MovimentacaoPlayer : MonoBehaviour
         else
         {
             sprintando = false;
-            stepInterval = .4f;
+            stepInterval = 1.5f;
             if (valorEstAtual < valorEstMax)
             {
                 float recuperacao = recuperacaoSegundos * Time.deltaTime;
                 valorEstAtual += recuperacao;
                 valorEstAtual = Mathf.Clamp(valorEstAtual, 0, valorEstMax);
+                slider.value = valorEstAtual;
 
             }
         }
