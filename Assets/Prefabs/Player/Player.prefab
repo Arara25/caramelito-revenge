@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4662524479656804933}
   - component: {fileID: 5116339446471357158}
   - component: {fileID: 2091014292911406180}
+  - component: {fileID: 6171405613111950840}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -35,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 4, y: 4, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4921579363727097386}
@@ -253,6 +254,7 @@ MonoBehaviour:
   sprintando: 0
   recuperacaoSegundos: 3
   anim: {fileID: 0}
+  arma: {fileID: 4241654294925687115}
   musicEventPath: event:/caramelo/step
   stepSFX:
     Guid:
@@ -261,6 +263,7 @@ MonoBehaviour:
       Data3: 283747762
       Data4: -2089871516
     Path: event:/caramelo/step
+  stepInterval: 0
 --- !u!114 &5116339446471357158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,6 +300,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6171405613111950840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1594333771676323116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 467a51a1f0d5a4e47965835b07d89daf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelSelectorPanel: {fileID: 0}
+  ActionHint: {fileID: 3967013198874587118}
+  weaponScript: {fileID: 0}
 --- !u!1 &2854941217690508439
 GameObject:
   m_ObjectHideFlags: 0
@@ -491,7 +509,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: 7b26f6f86ba074c4ba80debcfedd35c2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -499,7 +517,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1562030664906776709
@@ -523,10 +541,7 @@ MonoBehaviour:
   fireRateEquipado: 0
   fireTimer: 0
   podeDisparar: 1
-  armas:
-  - {fileID: 548584161802885585, guid: 5542eb542e8c6e54b8cc8dbe245e43bf, type: 3}
-  - {fileID: 3737209128538615346, guid: 17ac5214befd23b49b4bb678b6a452e9, type: 3}
-  - {fileID: 3038692503552505985, guid: b6be6a06e48e74c4fac083042eb4f95d, type: 3}
+  armas: []
 --- !u!1 &6223260924487872365
 GameObject:
   m_ObjectHideFlags: 0

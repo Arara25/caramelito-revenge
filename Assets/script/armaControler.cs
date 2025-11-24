@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class armaControle : MonoBehaviour
@@ -45,6 +46,14 @@ public class armaControle : MonoBehaviour
 
     void Update()
     {
+        if (armas.Count < EquipmentManager.Instance.armas.Count)
+        {
+            for(int i = 0; i < EquipmentManager.Instance.armas.Count; i++)
+            {
+                armas.Add(EquipmentManager.Instance.armas[i]);
+                
+            }
+        }
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);      
         direcao = mousePos - transform.position;      
         if (Input.GetKeyDown(KeyCode.Alpha1)) EquipaArma(0);

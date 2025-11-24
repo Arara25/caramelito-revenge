@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 //using UnityEditor.Tilemaps;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MovimentacaoPlayer : MonoBehaviour
@@ -11,6 +12,7 @@ public class MovimentacaoPlayer : MonoBehaviour
     [Header("Movimento")]
     public float velocidade = 5f;
     public string side;
+    private float velocidadeAtual;
 
 
     [Header("Estamina Atributos")]
@@ -29,7 +31,9 @@ public class MovimentacaoPlayer : MonoBehaviour
 
     [Header("Components")]
     public Animator anim;
+    public GameObject arma;
     
+
 
     [Header("FMOD")]
     public string musicEventPath;
@@ -38,54 +42,126 @@ public class MovimentacaoPlayer : MonoBehaviour
     private bool passosTocando = false;
     private EventInstance stepsInstance;
     private float stepTimer;
-    private float stepInterval;
+    public float stepInterval;
 
     Dictionary<string, int> moveIndex = new Dictionary<string, int>();
-    
+    private SceneState state;
 
     void Awake()
     {
-        valorEstAtual = valorEstMax;
-        if (slider != null)
+        state = SceneManager.GetActiveScene().name.Equals("Lobby") ? SceneState.Lobby : SceneState.Battle;
+
+        switch (state)
         {
-            slider.maxValue = valorEstMax;
-            slider.value = valorEstAtual;
+            case SceneState.Battle:
+
+                valorEstAtual = valorEstMax;
+                if (slider != null)
+                {
+                    slider.maxValue = valorEstMax;
+                    slider.value = valorEstAtual;
+                }
+                break;
         }
-        
     }
 
     void Start()
     {
+
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         
+
         moveIndex["up"] = 0;
         moveIndex["down"] = 1;
         moveIndex["side"] = 2;
         anim.SetBool("moving", true);
         stepsInstance = AudioManager.Instance.CreateEventInstance(AudioManager.Instance.stepSFX);
-        musicInstance = RuntimeManager.CreateInstance(musicEventPath);        
-        
+        musicInstance = RuntimeManager.CreateInstance(musicEventPath);
+
     }
 
     public void Update()
     {
+        if (DialogueManager.Instance.dialogueIsPlaying) return;
         side = GetSide();
         anim.SetInteger("move index", moveIndex[side]);
-        
+
         //slider.value = valorEstAtual;
-        
+
     }
     void FixedUpdate()
     {
+        if (DialogueManager.Instance.dialogueIsPlaying) return;
         float hori = Input.GetAxisRaw("Horizontal");
         float vert = Input.GetAxisRaw("Vertical");
 
         movimento = new Vector2(hori, vert).normalized;
 
-        float velocidadeAtual = velocidade;
+        velocidadeAtual = velocidade;
+
+        
+
+        switch (state)
+        {
+            case SceneState.Battle:
+                Sprint();
+                arma.SetActive(true);
+                break;
+            case SceneState.Lobby:
+                stepInterval = .5f;
+                arma.SetActive(false);
+                break;
+
+        }
+
+        rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
 
 
+        // Som de passos
+        if (movimento != Vector2.zero)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer < 0)
+            {
+                AudioManager.Instance.PlayOneShot(stepSFX, transform.position);
+                stepTimer = stepInterval;
+            }
+        }
+        else
+        {
+
+            stepTimer = 0;
+        }
+
+    }
+
+    private string GetSide()
+    {
+        gunrotation gunRotation = GetComponentInChildren<gunrotation>();
+        float rot = gunRotation.angulo;
+        string side = "up";
+        Vector2 dirToMouse = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position;
+        if (rot > 45 && rot < 135) side = "up";
+        else if (rot > -135 && rot < -45) side = "down";
+        else side = "side";
+        if (side.Equals("side") && dirToMouse.x < 0) GetComponent<SpriteRenderer>().flipX = true;
+        else GetComponent<SpriteRenderer>().flipX = false;
+        return side;
+    }
+
+
+    public enum SceneState
+    {
+
+        Battle,
+        Lobby
+
+
+    }
+
+    private void Sprint()
+    {
         if (Input.GetKey(KeyCode.LeftShift) && valorEstAtual > 0f)
         {
             sprintando = true;
@@ -105,7 +181,7 @@ public class MovimentacaoPlayer : MonoBehaviour
         else
         {
             sprintando = false;
-            stepInterval = 1.5f;
+            stepInterval = .5f;
             if (valorEstAtual < valorEstMax)
             {
                 float recuperacao = recuperacaoSegundos * Time.deltaTime;
@@ -115,48 +191,5 @@ public class MovimentacaoPlayer : MonoBehaviour
 
             }
         }
-        
-
-
-
-        rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
-
-
-        // Som de passos
-        if (movimento != Vector2.zero)
-        {        
-            stepTimer -= Time.deltaTime;
-            if (stepTimer < 0)
-            {
-                AudioManager.Instance.PlayOneShot(stepSFX, transform.position);
-                stepTimer = stepInterval;
-            }
-        }
-        else
-        {           
- 
-                stepTimer = 0;
-        }
-
     }
-
-    private string GetSide()
-    {
-        gunrotation gunRotation = GetComponentInChildren<gunrotation>();
-        float rot = gunRotation.angulo;
-        string side = "up";
-        Vector2 dirToMouse = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position;
-        if (rot > 45 && rot < 135) side = "up";
-        else if (rot > -135 && rot < -45) side = "down";
-        else side = "side";  
-        if (side.Equals("side") && dirToMouse.x < 0) GetComponent<SpriteRenderer>().flipX = true;
-        else GetComponent<SpriteRenderer>().flipX = false;
-        return side;
-    }
-
-
-   
-
-
-
 }

@@ -12,6 +12,7 @@ TagManager:
   - LevelSelector
   - AlleyExit
   - Interactable
+  - DialoguePanel
   layers:
   - Default
   - TransparentFX
