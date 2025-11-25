@@ -9883,7 +9883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 52.815018, y: -85.56835}
+  m_AnchoredPosition: {x: 52.815, y: -85.56835}
   m_SizeDelta: {x: 105.63, y: 11.1367}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &599380938
@@ -23154,7 +23154,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 52.815018, y: -25.56835}
+  m_AnchoredPosition: {x: 52.815, y: -25.56835}
   m_SizeDelta: {x: 105.63, y: 11.1367}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1451539795
@@ -60820,6 +60820,10 @@ PrefabInstance:
     - target: {fileID: 1594333771676323116, guid: 1430b311c0724d642a41292c05fb4628, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3768005863450120449, guid: 1430b311c0724d642a41292c05fb4628, type: 3}
+      propertyPath: _hp
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3768005863450120449, guid: 1430b311c0724d642a41292c05fb4628, type: 3}
       propertyPath: slider

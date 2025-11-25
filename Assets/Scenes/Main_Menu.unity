@@ -262,7 +262,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9278789d69ea79540887846f138edc3d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d29d7dd0cb5ad9143a636c344b9305db, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3611,7 +3611,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f1a72117ec610ce489791c4d55dbe7d1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a13bb6eb947ae8e41bd53a0a49b131f0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4218,7 +4218,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b0be5ce6140f8204f8eb656fda982f11, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2d1bad172e01b6e488c50d3772073685, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4539,7 +4539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8de6516b9c79947429f9962c02c6596b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b86937158d1d56498b26fae0845a9c7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4943,7 +4943,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fee255001e4b14343a730836cae831f0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e96b84696a1259b49a95322e32940462, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6143,7 +6143,7 @@ SpriteRenderer:
   m_Size: {x: 10.56, y: 2.12}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1333629492
@@ -9928,7 +9928,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: df9808da724590947b7258530a9dbdad, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0388226575f151941a56aac1083c10e0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

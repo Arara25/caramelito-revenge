@@ -9,16 +9,18 @@ using UnityEngine.UI;
 
 public class MovimentacaoPlayer : MonoBehaviour
 {
+    public playerAtributos playerAtributos;
+
     [Header("Movimento")]
-    public float velocidade = 5f;
+    public float velocidade = 5f; //vel
     public string side;
     private float velocidadeAtual;
 
 
     [Header("Estamina Atributos")]
     public Slider slider;
-    public float valorEstMax;
-    public float valorEstAtual;
+    public float valorEstMax; //mp
+    public float valorEstAtual; // começo de jogo
     public float multiplicadorSprint = 2f;
     public float gastoEstPorSegundo = 5f;
 
@@ -49,9 +51,16 @@ public class MovimentacaoPlayer : MonoBehaviour
 
     void Awake()
     {
+<<<<<<< Updated upstream
         state = SceneManager.GetActiveScene().name.Equals("Lobby") ? SceneState.Lobby : SceneState.Battle;
 
         switch (state)
+=======
+        velocidade = playerAtributos._velocidade;
+        valorEstMax = playerAtributos._mp;
+        valorEstAtual = valorEstMax;
+        if (slider != null)
+>>>>>>> Stashed changes
         {
             case SceneState.Battle:
 
