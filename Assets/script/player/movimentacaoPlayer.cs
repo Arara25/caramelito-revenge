@@ -51,26 +51,14 @@ public class MovimentacaoPlayer : MonoBehaviour
 
     void Awake()
     {
-<<<<<<< Updated upstream
-        state = SceneManager.GetActiveScene().name.Equals("Lobby") ? SceneState.Lobby : SceneState.Battle;
-
-        switch (state)
-=======
         velocidade = playerAtributos._velocidade;
         valorEstMax = playerAtributos._mp;
         valorEstAtual = valorEstMax;
-        if (slider != null)
->>>>>>> Stashed changes
-        {
-            case SceneState.Battle:
 
-                valorEstAtual = valorEstMax;
-                if (slider != null)
-                {
-                    slider.maxValue = valorEstMax;
-                    slider.value = valorEstAtual;
-                }
-                break;
+        if (slider != null)
+        {
+            slider.maxValue = valorEstMax;
+            slider.value = valorEstAtual;
         }
     }
 
