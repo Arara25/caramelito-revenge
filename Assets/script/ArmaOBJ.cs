@@ -15,4 +15,5 @@ public class ArmaOBJ : ScriptableObject
     public AudioClip switchSound;
     public Vector3 gunPosition;
     public Vector3 barrelPosition;
+    public bool melee;
 }

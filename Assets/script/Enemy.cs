@@ -132,7 +132,7 @@ public class Enemy : MonoBehaviour
     {
         if (!IsInvoking("ResetSpeed"))
         {
-            speed /= reducao;
+            speed *= reducao;
             Invoke("ResetSpeed", timer);
         }
     }

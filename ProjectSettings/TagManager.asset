@@ -3,27 +3,18 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - enemy
-  - mm
-  - obstaculo
-  - botoesMenu
-  - botoesOpcoes
-  - LevelSelector
-  - AlleyExit
-  - Interactable
-  - DialoguePanel
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - wall
+  - 
   - Water
   - UI
-  - obstaculo
-  - inimigo
-  - player
-  - Interactable
+  - 
+  - 
+  - 
+  - 
   - 
   - 
   - 
@@ -49,10 +40,4 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: player
-    uniqueID: 1182070845
-    locked: 0
-  - name: obstacles
-    uniqueID: 267186607
     locked: 0

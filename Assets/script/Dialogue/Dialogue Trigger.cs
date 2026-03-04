@@ -8,6 +8,8 @@ public class DialogueTrigger : MonoBehaviour
     private bool playerNear;
     [SerializeField] private TextAsset inkJSON;
     public Story NPCStory;
+    public int storyIndex;
+
     void Start()
     {
         playerNear = false;
@@ -20,7 +22,7 @@ public class DialogueTrigger : MonoBehaviour
         {
             if(Input.GetKeyDown(KeyCode.E) && !DialogueManager.Instance.dialogueIsPlaying)
             {
-                DialogueManager.Instance.EnterDialogue(inkJSON,this.gameObject.name);
+                DialogueManager.Instance.EnterDialogue(inkJSON,this.gameObject.name, this);
                 
             }
         }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fea353e3caf213c489e12536922e424b
+guid: 6b67d256fdf4e0a44bc87e7d28ed621b
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -27,7 +27,7 @@ PluginImporter:
   - first:
       Standalone: Win64
     second:
-      enabled: 0
+      enabled: 1
       settings: {}
   userData: 
   assetBundleName: 

@@ -13,12 +13,15 @@ public class DialogueManager : MonoBehaviour
     private Story currentStory;
     public string NPCName;
     public string storySave;
-    private bool choiceDialogue;
+    public bool choiceDialogue;
     private bool functionsBounded;
     public GameObject[] choices;
     public TextMeshProUGUI[] choicesText;
-
+    public string lastNPC;
     private static DialogueManager _instance;
+
+    //Variáveis que de controle do ink
+    private int index;
     public static DialogueManager Instance
     {
         get
@@ -50,29 +53,35 @@ public class DialogueManager : MonoBehaviour
         }
         PlayerPrefs.DeleteAll();
         functionsBounded = false;
+        
     }
 
  
     void Update()
     {
         if (!dialogueIsPlaying) return;
-
         if (Input.GetKeyDown(KeyCode.Space)) ContinueStory();
     }
 
-    public void EnterDialogue(TextAsset inkJSON, string NPC)
+    public void EnterDialogue(TextAsset inkJSON, string NPC, DialogueTrigger NPCDialogueScript = null)
     {
-        NPCName = NPC;  
+        NPCName = NPC;
+        currentStory = new Story(inkJSON.text);
         if (PlayerPrefs.HasKey(NPCName + "dialogue"))
         {
             
+            index = PlayerPrefs.GetInt(NPCName + "dialogue");
+            currentStory.variablesState["index"] = index;
+            Debug.Log(PlayerPrefs.GetInt(NPCName + "dialogue"));
             currentStory.ChoosePathString("Guide");
 
-        }else currentStory = new Story(inkJSON.text);
+        }
+        lastNPC = NPC;
         BindExternalFunction(currentStory);
 
         dialogueIsPlaying = true;
         dialoguePanel.SetActive(true);
+        
         ContinueStory();
 
     }
@@ -80,7 +89,7 @@ public class DialogueManager : MonoBehaviour
     public void ContinueStory()
     {
         
-        if (currentStory.canContinue)
+        if (currentStory.canContinue && !choiceDialogue)
         {
             dialogueText.text = currentStory.Continue();
             DisplayChoices();
@@ -95,35 +104,39 @@ public class DialogueManager : MonoBehaviour
         dialogueIsPlaying = false;
         dialoguePanel.SetActive(false);
         dialogueText.text = "";
+        choiceDialogue = false;
+        UnbindExternalFunction(currentStory);
     }
 
     public void SaveDialogue()
     {
-        Debug.Log(NPCName);
+       
         if (!NPCName.Contains("Exit"))
         {
             storySave = currentStory.ToJson();
             PlayerPrefs.SetString(NPCName + "dialogue", storySave);
+            PlayerPrefs.SetInt(NPCName + "dialogue", (int)currentStory.variablesState["index"]);
+          
             
-        }//checando se o objeto interagido é um NPC ou uma saida, se for um NPC salva o dialogo, se não, não
+        }
     }
 
     public void BindExternalFunction(Story story)
     {
-        if (!functionsBounded)
-        {
+        //if (story.HasFunction("AddGun"))
+        //{
             story.BindExternalFunction("AddGun", (string name) =>
-        {
+            {
             EquipmentManager.Instance.AdicionarArma(name);
-            functionsBounded = true;
-        });
+            });
             
-        }
-        
-        
-           
-            
-       
+       // }
+
+    }
+
+    public void UnbindExternalFunction(Story story)
+    {
+        story.UnbindExternalFunction("AddGun");
     }
     public void DisplayChoices()
     {
@@ -152,7 +165,7 @@ public class DialogueManager : MonoBehaviour
     public void MakeChoice(int choiceIndex)
     {
         currentStory.ChooseChoiceIndex(choiceIndex);
-       
+        choiceDialogue = false;
         ContinueStory();
        
 

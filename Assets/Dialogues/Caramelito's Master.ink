@@ -1,4 +1,4 @@
-VAR StarterWeapon = false
+VAR index = 0
 EXTERNAL AddGun(name)
 
 ->Main
@@ -9,7 +9,9 @@ Basta mirar com o mouse e atirar com o botão esquerdo. E não se esqueça de co
 ~AddGun("pistola")
 ~AddGun("ak")
 ~AddGun("espingarda")
-~StarterWeapon = true
+~AddGun("faca")
+~index = 1
+
 ->DONE
 
 ===talk_again===
@@ -17,7 +19,7 @@ Eu já te falei tudo, vá resgatar a Lucy!
 ->DONE
 
 ===Guide===
-{StarterWeapon:
+{index == 1:
 ->talk_again
 - else:
 ->Main

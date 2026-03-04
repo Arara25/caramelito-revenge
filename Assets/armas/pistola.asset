@@ -22,3 +22,4 @@ MonoBehaviour:
   switchSound: {fileID: 8300000, guid: a5158cb6086680e49941a16ec607bdd0, type: 3}
   gunPosition: {x: 0.325, y: -0.2, z: 0}
   barrelPosition: {x: 0.489, y: 0.223, z: 0}
+  melee: 0

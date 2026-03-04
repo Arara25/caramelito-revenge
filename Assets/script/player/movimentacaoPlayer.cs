@@ -15,6 +15,8 @@ public class MovimentacaoPlayer : MonoBehaviour
     public float velocidade = 5f; //vel
     public string side;
     private float velocidadeAtual;
+    public bool isDashing;
+    private float dashTimer;
 
 
     [Header("Estamina Atributos")]
@@ -29,7 +31,7 @@ public class MovimentacaoPlayer : MonoBehaviour
     public float recuperacaoSegundos;
 
     private Rigidbody2D rb;
-    private Vector2 movimento;
+    [HideInInspector] public Vector2 movimento;
 
     [Header("Components")]
     public Animator anim;
@@ -69,6 +71,8 @@ public class MovimentacaoPlayer : MonoBehaviour
         anim = GetComponent<Animator>();
         
 
+        isDashing = false;
+        dashTimer = .1f;
         moveIndex["up"] = 0;
         moveIndex["down"] = 1;
         moveIndex["side"] = 2;
@@ -112,28 +116,33 @@ public class MovimentacaoPlayer : MonoBehaviour
 
         }
 
-        rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
 
-
-        // Som de passos
-        if (movimento != Vector2.zero)
+        if (!isDashing)
         {
-            stepTimer -= Time.deltaTime;
-            if (stepTimer < 0)
+            rb.MovePosition(rb.position + movimento * velocidadeAtual * Time.fixedDeltaTime);
+
+
+            // Som de passos
+            if (movimento != Vector2.zero)
             {
-                AudioManager.Instance.PlayOneShot(stepSFX, transform.position);
-                stepTimer = stepInterval;
+                stepTimer -= Time.deltaTime;
+                if (stepTimer < 0)
+                {
+                    AudioManager.Instance.PlayOneShot(stepSFX, transform.position);
+                    stepTimer = stepInterval;
+                }
+            }
+            else
+            {
+
+                stepTimer = 0;
             }
         }
-        else
-        {
 
-            stepTimer = 0;
-        }
-
+        AtivarDash();
     }
 
-    private string GetSide()
+    public string GetSide()
     {
         gunrotation gunRotation = GetComponentInChildren<gunrotation>();
         float rot = gunRotation.angulo;
@@ -186,6 +195,19 @@ public class MovimentacaoPlayer : MonoBehaviour
                 valorEstAtual = Mathf.Clamp(valorEstAtual, 0, valorEstMax);
                 slider.value = valorEstAtual;
 
+            }
+        }
+    }
+
+    public void AtivarDash()
+    {
+        if (isDashing)
+        {
+            rb.velocity = movimento * 100;
+            dashTimer -= Time.deltaTime;
+            if (dashTimer <= 0) {
+                isDashing = false;
+                dashTimer = .1f;
             }
         }
     }

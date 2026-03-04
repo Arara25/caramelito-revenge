@@ -31,6 +31,8 @@ public class playerAtributos : MonoBehaviour
     public UnityAction OnSkillPointChanged;
 
 
+
+
     // Start is called before the first frame update
     void Start()
     {

@@ -1687,10 +1687,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 937703749}
-    - target: {fileID: 3639132418757896684, guid: 67c6282d2a69089469f28aa1a8633c0e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4561053871981549419, guid: 67c6282d2a69089469f28aa1a8633c0e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1698,10 +1694,6 @@ PrefabInstance:
     - target: {fileID: 4992033624442377418, guid: 67c6282d2a69089469f28aa1a8633c0e, type: 3}
       propertyPath: m_Name
       value: Dialogue Panel
-      objectReference: {fileID: 0}
-    - target: {fileID: 6650786859948638201, guid: 67c6282d2a69089469f28aa1a8633c0e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7751203933987384241, guid: 67c6282d2a69089469f28aa1a8633c0e, type: 3}
       propertyPath: m_Pivot.x

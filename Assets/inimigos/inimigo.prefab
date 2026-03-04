@@ -137,7 +137,7 @@ MonoBehaviour:
   tempoTiro: 0
   playerMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   fireRate: 0
 --- !u!114 &2915522605364904354
 MonoBehaviour:

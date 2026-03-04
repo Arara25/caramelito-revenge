@@ -1,3 +1,4 @@
+VAR index = 0
 ->Main
 
 ===Main===

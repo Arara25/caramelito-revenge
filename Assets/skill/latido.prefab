@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7355697640856395653}
   - component: {fileID: 8510983107171467495}
-  - component: {fileID: 9178613332085817922}
   - component: {fileID: 4258499889972058951}
   - component: {fileID: 6848269358969047346}
+  - component: {fileID: -2645631872428325706}
   m_Layer: 0
   m_Name: latido
   m_TagString: Untagged
@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.91194963, g: 0.8331729, b: 0.30111533, a: 0.37254903}
+  m_Color: {r: 0.91194963, g: 0.8331729, b: 0.30111533, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -87,21 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &9178613332085817922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6648051327634296123}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27376c305518aa84ab69f00a63d86730, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  timerSkill: 2
-  slowDown: 2
-  costEst: 3
 --- !u!61 &4258499889972058951
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -174,3 +159,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-2645631872428325706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6648051327634296123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 945ac23c493c1ed438dca6b3193af062, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  forca: 700
+  direction: {x: 0, y: 0}
