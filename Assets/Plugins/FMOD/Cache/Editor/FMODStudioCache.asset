@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639065060516664535
+  lastModified: 638944301948902158
   FileSizes:
   - Name: 
     Value: 1324
@@ -35,7 +35,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/music.bank
   Name: music
   StudioPath: bank:/music
-  lastModified: 639065060516740010
+  lastModified: 638944301948991087
   FileSizes: []
   Exists: 1
 --- !u!114 &-3017187238630087031
@@ -80,7 +80,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI
-  lastModified: 639065060516674593
+  lastModified: 638944301948913477
   FileSizes: []
   Exists: 1
 --- !u!114 &-741195834276124499
@@ -98,7 +98,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639065060516654411
+  lastModified: 638944301948902158
   FileSizes: []
   Exists: 1
 --- !u!114 &11400000
@@ -134,7 +134,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -8905539208480084409}
   cacheVersion: 131858
-  cacheTime: 639065060516800243
+  cacheTime: 638944301949089257
   SerializableEventsDict:
   - key: event:/caramelo/voice_dog
     index: 0
@@ -163,7 +163,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/sfx.bank
   Name: sfx
   StudioPath: bank:/sfx
-  lastModified: 639065060516800243
+  lastModified: 638944301949089257
   FileSizes: []
   Exists: 1
 --- !u!114 &1306422000283841555
@@ -181,7 +181,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/characters.bank
   Name: characters
   StudioPath: bank:/characters
-  lastModified: 639065060516694666
+  lastModified: 638944301948945219
   FileSizes: []
   Exists: 1
 --- !u!114 &1579630467686378925
@@ -356,7 +356,7 @@ MonoBehaviour:
   Path: Assets/FMODBanks/Desktop/caramelo.bank
   Name: caramelo
   StudioPath: bank:/caramelo
-  lastModified: 639065060516684633
+  lastModified: 638944301948933786
   FileSizes: []
   Exists: 1
 --- !u!114 &9155405000489228619
