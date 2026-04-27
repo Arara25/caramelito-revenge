@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static MovimentacaoPlayer;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -10,7 +12,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject dialoguePanel;
     public TextMeshProUGUI dialogueText;
     public bool dialogueIsPlaying { get; private set; }
-    private Story currentStory;
+    public Story currentStory;
     public string NPCName;
     public string storySave;
     public bool choiceDialogue;
@@ -19,6 +21,15 @@ public class DialogueManager : MonoBehaviour
     public TextMeshProUGUI[] choicesText;
     public string lastNPC;
     private static DialogueManager _instance;
+    
+    //Retrato do personagem
+    public GameObject portraitImage;
+    public string characterName;
+    Dictionary<string, Vector3> portraitSide = new Dictionary<string, Vector3>();
+   
+
+    //Dicionário para controlar o lado do retrato
+
 
     //Variáveis que de controle do ink
     private int index;
@@ -53,18 +64,28 @@ public class DialogueManager : MonoBehaviour
         }
         PlayerPrefs.DeleteAll();
         functionsBounded = false;
-        
+
+        portraitSide.Add("left", new Vector3(751, 317, 0));
+        portraitSide.Add("right", new Vector3(-751,317,0));
+
     }
 
  
     void Update()
     {
+        Time.timeScale = dialogueIsPlaying ? 0 : 1;
         if (!dialogueIsPlaying) return;
-        if (Input.GetKeyDown(KeyCode.Space)) ContinueStory();
+        if (Input.GetKeyDown(KeyCode.Space) && !choiceDialogue) ContinueStory();
+        portraitImage = dialoguePanel.transform.GetChild(2).gameObject;
+        portraitImage.GetComponent<Image>().sprite = Resources.Load<Sprite>("Dialogue/dialogue_"+characterName);
+        //portraitImage.transform.localPosition = portraitSide[(string)currentStory.variablesState["side"]];
+
+
     }
 
     public void EnterDialogue(TextAsset inkJSON, string NPC, DialogueTrigger NPCDialogueScript = null)
     {
+        
         NPCName = NPC;
         currentStory = new Story(inkJSON.text);
         if (PlayerPrefs.HasKey(NPCName + "dialogue"))
@@ -72,26 +93,35 @@ public class DialogueManager : MonoBehaviour
             
             index = PlayerPrefs.GetInt(NPCName + "dialogue");
             currentStory.variablesState["index"] = index;
-            Debug.Log(PlayerPrefs.GetInt(NPCName + "dialogue"));
             currentStory.ChoosePathString("Guide");
 
         }
         lastNPC = NPC;
+
+        
         BindExternalFunction(currentStory);
 
+
         dialogueIsPlaying = true;
+      
         dialoguePanel.SetActive(true);
-        
+
+        portraitImage.GetComponent<Image>().sprite = Resources.Load<Sprite>("Dialogue/dialogue_" + characterName);
+        portraitImage.transform.localPosition = portraitSide[(string)currentStory.variablesState["side"]];
+
         ContinueStory();
 
     }
 
     public void ContinueStory()
     {
-        
+       
         if (currentStory.canContinue && !choiceDialogue)
         {
+            characterName = (string)currentStory.variablesState["portrait_name"];
             dialogueText.text = currentStory.Continue();
+          
+
             DisplayChoices();
             SaveDialogue();
         }
@@ -101,6 +131,7 @@ public class DialogueManager : MonoBehaviour
 
     public void ExitDialogue()
     {
+        
         dialogueIsPlaying = false;
         dialoguePanel.SetActive(false);
         dialogueText.text = "";

@@ -2,49 +2,83 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using UnityEngine;
+using UnityEngine.UI;
+
+
 
 public class spawnEnemy : MonoBehaviour
 {
     public GameObject enemy;
+   
+    public GameObject boss;
+    public GameObject bossArena;
+    public GameObject bossSpawnMark;
+    public Text bossWarning;
+    public bool bossSpawnFlag;
+    
     public List<EnemyOBJ> enemies = new List<EnemyOBJ>();
     public float intervaloSpawn;
     public float rangeSpawnX;
     public float rangeSpawnY;
     public string[] sides;
+   
     public Camera mainCam;
     public Vector2 CameraSize;
+   
     public gameManager gameManager;
     
     void Start()
     {
         StartCoroutine("startSpawn");
-        
+        bossSpawnFlag = false;
        
     }
 
     // Update is called once per frame
     void Update()
     {
-       
-        
+      
         CameraSize = new Vector3 (mainCam.aspect * mainCam.orthographicSize, mainCam.orthographicSize, 0);
-        if (gameManager.timer < -120)
+
+        if (gameManager.timer <= 0 && !bossSpawnFlag)
         {
-            intervaloSpawn = 1f;
+            bossSpawnFlag = true;
+            goToBossArena();
         }
     }
 
     void spawnInimigos()
     {
-
+        
         Vector2 spawnPosi = RandomizeSpawn(RandomizeSide());
         int enemyV = Random.Range(0, enemies.Count);
 
         GameObject inimigo = Instantiate(enemy, spawnPosi, Quaternion.identity);
         inimigo.GetComponent<Enemy>().enemyOBJ = enemies[enemyV];
         inimigo.GetComponent<EnemyAI>().enemyOBJ = enemies[enemyV];
+
+    
+
+        if (gameManager.timer >= 3) StartCoroutine("startSpawn");
+    }
+
+    void goToBossArena()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
         
-        Invoke("spawnInimigos", intervaloSpawn);
+        bossArena.SetActive(true);
+
+        
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("enemy");
+        foreach(GameObject enemy in enemies)
+        {
+            Destroy(enemy);
+        }
+
+        player.transform.position = bossArena.transform.position;
+        bossWarning.gameObject.SetActive(true);
+        StartCoroutine(SpawnBoss(bossSpawnMark.transform.position, boss));
+
     }
 
    public string RandomizeSide()
@@ -77,7 +111,18 @@ public class spawnEnemy : MonoBehaviour
 
     IEnumerator startSpawn()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(intervaloSpawn);
         spawnInimigos();
+    }
+    
+    IEnumerator SpawnBoss(Vector3 spawnLoc, GameObject bossObj)
+    {
+
+        yield return new WaitForSeconds(1.5f);
+        bossWarning.gameObject.SetActive(false);
+        yield return new WaitForSeconds(2f);
+        Instantiate(bossObj, spawnLoc, Quaternion.identity);
+        bossSpawnMark.SetActive(false);
+
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79ba6e6e05524cc40ac136e09c5cbaa8, type: 3}
   m_Name: gato
   m_EditorClassIdentifier: 
-  aparencia: {fileID: 21300000, guid: fc56c2290ff41e3419e926d127de27e4, type: 3}
+  sprite: {fileID: 0}
   vida: 15
   dano: 1
   mao: {fileID: 21300000, guid: e5849deb6d1713746b41cf2883639eb5, type: 3}
@@ -22,3 +22,6 @@ MonoBehaviour:
   rangeRadius: 0
   fireRate: 0
   barrelPos: {x: 0, y: 0, z: 0}
+  sprite_variation:
+  - {fileID: 21300000, guid: 6f3c938de4e58484aa771f89aa8a6ffb, type: 3}
+  - {fileID: 21300000, guid: 687758e98d1c78e46acc8f6366457a99, type: 3}

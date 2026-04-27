@@ -44,8 +44,8 @@ public class Enemy : MonoBehaviour
         srMao = transform.Find("mao").GetComponent<SpriteRenderer>();
 
 
-        srCorpo.sprite = enemyOBJ.aparencia;
-        srMao.sprite = enemyOBJ.mao;
+        srCorpo.sprite = enemyOBJ.sprite_variation[Random.Range(0, enemyOBJ.sprite_variation.Length)];
+        //srMao.sprite = enemyOBJ.mao;
         vida = enemyOBJ.vida;
         speedBase = enemyOBJ.velocidade;
         speed = speedBase;
@@ -70,7 +70,7 @@ public class Enemy : MonoBehaviour
         
 
         //flipando o inimigo dependendo do lado que ele estiver do player
-        transform.localScale = new Vector3(Mathf.Sign(alvo.transform.position.x - transform.position.x)/10, .1f, .1f);
+        transform.localScale = new Vector3(Mathf.Sign(alvo.transform.position.x - transform.position.x), 1f, 1f);
     }
     private void FixedUpdate()
     {

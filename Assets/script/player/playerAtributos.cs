@@ -48,7 +48,7 @@ public class playerAtributos : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        slider.value = vidaAtual;
+        //slider.value = vidaAtual;
     }
 
     public void hitVida(int dano)

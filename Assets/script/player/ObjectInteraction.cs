@@ -6,6 +6,7 @@ using Ink.Runtime;
 public class ObjectInteraction : MonoBehaviour
 {
     [Header("Componentes/Objetos")]
+    public GameObject canvas;
     public GameObject levelSelectorPanel;
     public GameObject ActionHint;
     public armaControle weaponScript;
@@ -15,8 +16,9 @@ public class ObjectInteraction : MonoBehaviour
 
     void Start()
     {
+        canvas = GameObject.Find("Canvas");
         weaponScript = GetComponent<armaControle>();
-        levelSelectorPanel = GameObject.Find("LevelSelector Exit");
+        levelSelectorPanel = canvas.transform.GetChild(0).gameObject;
     }
 
     // Update is called once per frame
@@ -31,6 +33,7 @@ public class ObjectInteraction : MonoBehaviour
                     
                     if ( EquipmentManager.Instance.armas.Count <= 0)
                     {
+                       
                         DialogueManager.Instance.EnterDialogue(Resources.Load<TextAsset>("Warnings/No Weapon Warning"), ObjectName);
                     }else levelSelectorPanel.SetActive(true);
                     break;

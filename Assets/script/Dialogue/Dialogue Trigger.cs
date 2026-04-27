@@ -9,15 +9,22 @@ public class DialogueTrigger : MonoBehaviour
     [SerializeField] private TextAsset inkJSON;
     public Story NPCStory;
     public int storyIndex;
+    public bool triggerOnStart;
 
     void Start()
     {
         playerNear = false;
+        if (triggerOnStart) DialogueManager.Instance.EnterDialogue(inkJSON, this.gameObject.name, this);
     }
 
     // Update is called once per frame
     void Update()
     {
+       
+    
+        {
+            
+        }
         if (playerNear)
         {
             if(Input.GetKeyDown(KeyCode.E) && !DialogueManager.Instance.dialogueIsPlaying)
@@ -26,6 +33,15 @@ public class DialogueTrigger : MonoBehaviour
                 
             }
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (!triggerOnStart) return;
+        DialogueManager.Instance.EnterDialogue(inkJSON, this.gameObject.name, this);
+        triggerOnStart = false;
+       
+    
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

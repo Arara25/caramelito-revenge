@@ -8,6 +8,7 @@ using UnityEngine;
 public class gameManager : MonoBehaviour
 {
     [Header("Cronometro")]
+    [Min(0)]
     public float timer;
     public TextMeshProUGUI timerTexto;
 
@@ -33,10 +34,13 @@ public class gameManager : MonoBehaviour
     {
         AbrirPausa();
         ChamarDerrota();
-        ChamarVitoria();
+        //ChamarVitoria();
 
-        timer -= Time.deltaTime;
-        AtualizarUICronometro();
+
+        if (timer - Time.deltaTime > 0) timer -= Time.deltaTime;
+        else timer = 0;
+
+            AtualizarUICronometro();
 
 
     }

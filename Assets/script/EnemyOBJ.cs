@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "inimigo", menuName = "Novo Inimigo")]
 public class EnemyOBJ : ScriptableObject
 {
-    public Sprite aparencia;
+    public Sprite sprite;
     public float vida;
     public int dano;
     public Sprite mao;
@@ -15,5 +15,7 @@ public class EnemyOBJ : ScriptableObject
     public float fireRate;
     public Vector3 barrelPos;
 
+    public Sprite[] sprite_variation;
+ 
 
 }

@@ -103,7 +103,13 @@ MonoBehaviour:
   dano: 0
   enemyMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 384
+  CommonEnemyMask:
+    serializedVersion: 2
+    m_Bits: 128
+  bossMask:
+    serializedVersion: 2
+    m_Bits: 256
   obstacleMask:
     serializedVersion: 2
     m_Bits: 0
