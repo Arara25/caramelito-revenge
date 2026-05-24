@@ -1324,8 +1324,9 @@ GameObject:
   - component: {fileID: 489664729}
   - component: {fileID: 489664728}
   - component: {fileID: 489664727}
+  - component: {fileID: 489664730}
   m_Layer: 5
-  m_Name: Portrait (2)
+  m_Name: Portrait_Faca
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1395,7 +1396,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 489664728}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 489664730}
+        m_TargetAssemblyTypeName: Portrait_Armas, Assembly-CSharp
+        m_MethodName: Selecionar_Arma
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &489664728
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1434,6 +1447,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 489664725}
   m_CullTransparentMesh: 1
+--- !u!114 &489664730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489664725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  img_arma: {fileID: 21300000, guid: 2e94b0011b3621b4d87aea641aa5dddd, type: 3}
+  nome_arma: Faca
+  armaOBJ: {fileID: 11400000, guid: 2043fa9b3ab417f4ba45f932a64a36e9, type: 2}
+  maletaTela: {fileID: 1103469275}
 --- !u!1 &547887176
 GameObject:
   m_ObjectHideFlags: 0
@@ -2894,8 +2923,9 @@ GameObject:
   - component: {fileID: 1049172311}
   - component: {fileID: 1049172310}
   - component: {fileID: 1049172309}
+  - component: {fileID: 1049172312}
   m_Layer: 5
-  m_Name: Portrait (3)
+  m_Name: Portrait_Pistola
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2965,7 +2995,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1049172310}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1049172312}
+        m_TargetAssemblyTypeName: Portrait_Armas, Assembly-CSharp
+        m_MethodName: Selecionar_Arma
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1049172310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3004,6 +3046,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049172307}
   m_CullTransparentMesh: 1
+--- !u!114 &1049172312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049172307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  img_arma: {fileID: 21300000, guid: 5b6736bde2fd0bb45bbfc87e0cdf3827, type: 3}
+  nome_arma: Pistola
+  armaOBJ: {fileID: 11400000, guid: 18052f8d68cd79b42a8502b6a1d8991c, type: 2}
+  maletaTela: {fileID: 1103469275}
 --- !u!1 &1064726438
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ using UnityEngine;
 public class ArmaOBJ : ScriptableObject
 {
     public Sprite armaSprite;
+    public string nome;
     public float skillCost;
     public int dano;
     public bool auto;

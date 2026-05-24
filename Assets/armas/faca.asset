@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: faca
   m_EditorClassIdentifier: 
   armaSprite: {fileID: 21300000, guid: 2e94b0011b3621b4d87aea641aa5dddd, type: 3}
+  nome: Faca
   skillCost: 0
   dano: 8
   auto: 0

@@ -4,7 +4,7 @@
 - Active scene:
   - Name: Maleta
   - Tags:
-    - Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, obstaculo, botoesOpcoes, enemy, DialoguePanel, Interactable
+    - Untagged, Respawn, Finish, EditorOnly, MainCamera, Player, GameController, obstaculo, botoesOpcoes, enemy, DialoguePanel, Interactable, botoesMenu
   - Layers:
     - Default, TransparentFX, Ignore Raycast, Water, UI, Player, Enemy, Boss
 - Active game object:

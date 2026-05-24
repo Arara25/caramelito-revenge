@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: espingarda
   m_EditorClassIdentifier: 
   armaSprite: {fileID: 21300000, guid: 7b26f6f86ba074c4ba80debcfedd35c2, type: 3}
+  nome: Espingarda
   skillCost: 8
   dano: 7
   auto: 0
@@ -22,3 +23,4 @@ MonoBehaviour:
   switchSound: {fileID: 8300000, guid: 302cd4cd3aadeff48a411dce950443ff, type: 3}
   gunPosition: {x: 0.179, y: -0.161, z: 0}
   barrelPosition: {x: 0.501, y: 0.05, z: 0}
+  melee: 0
