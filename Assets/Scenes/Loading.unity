@@ -231,7 +231,7 @@ GameObject:
   - component: {fileID: 455151719}
   - component: {fileID: 455151718}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Image_logo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -253,7 +253,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -302.05624, y: 121.05502}
+  m_AnchoredPosition: {x: -281, y: 121.05502}
   m_SizeDelta: {x: 157.0049, y: 51.6698}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &455151718
@@ -276,7 +276,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8de6516b9c79947429f9962c02c6596b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b86937158d1d56498b26fae0845a9c7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
