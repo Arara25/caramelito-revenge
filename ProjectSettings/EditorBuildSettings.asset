@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Loading.unity
     guid: bc43fa9baac735f479fe6757310f72c6
   - enabled: 1
+    path: Assets/Scenes/Maleta.unity
+    guid: ece0bf4210a5ea749a5607cdfa286282
+  - enabled: 1
     path: Assets/Scenes/feira.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1

@@ -1235,7 +1235,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Espingarda
+  m_text: Pistola
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8eba78dfce10b3943b01b51d5c20da23, type: 2}
   m_sharedMaterial: {fileID: -1773752173998563009, guid: 8eba78dfce10b3943b01b51d5c20da23, type: 2}
@@ -1262,7 +1262,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 22.85
   m_fontSizeBase: 15
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1459,8 +1459,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  img_arma: {fileID: 21300000, guid: 2e94b0011b3621b4d87aea641aa5dddd, type: 3}
-  nome_arma: Faca
   armaOBJ: {fileID: 11400000, guid: 2043fa9b3ab417f4ba45f932a64a36e9, type: 2}
   maletaTela: {fileID: 1103469275}
 --- !u!1 &547887176
@@ -1596,7 +1594,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Espingarda
+  m_text: Faca
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8eba78dfce10b3943b01b51d5c20da23, type: 2}
   m_sharedMaterial: {fileID: -1773752173998563009, guid: 8eba78dfce10b3943b01b51d5c20da23, type: 2}
@@ -1623,7 +1621,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 26.45
   m_fontSizeBase: 15
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2744,8 +2742,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  img_arma: {fileID: 21300000, guid: 2abf9a010a212684984e3fc46fe3e199, type: 3}
-  nome_arma: Espingarda
   armaOBJ: {fileID: 11400000, guid: 836dd48ea13f8bc4d9ad4604282c87ee, type: 2}
   maletaTela: {fileID: 1103469275}
 --- !u!1 &1036777342
@@ -3058,8 +3054,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  img_arma: {fileID: 21300000, guid: 5b6736bde2fd0bb45bbfc87e0cdf3827, type: 3}
-  nome_arma: Pistola
   armaOBJ: {fileID: 11400000, guid: 18052f8d68cd79b42a8502b6a1d8991c, type: 2}
   maletaTela: {fileID: 1103469275}
 --- !u!1 &1064726438
@@ -3209,8 +3203,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6c2aac62ea879840ac9668d4a532816, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  img_arma: {fileID: 21300000, guid: 958ded910f0dc164dbafedb8c53745d0, type: 3}
-  nome_arma: Ak
   armaOBJ: {fileID: 11400000, guid: 096982d32cd53ea48b011b6fadc15e63, type: 2}
   maletaTela: {fileID: 1103469275}
 --- !u!1 &1066147603
@@ -3339,7 +3331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3426,8 +3418,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Slot_text: {fileID: 1232352743}
-  slot_arma1: {fileID: 1097653531}
-  slot_arma2: {fileID: 1359328141}
+  slot_arma1: {fileID: 0}
+  slot_arma2: {fileID: 0}
+  slot_arma1_img: {fileID: 1097653531}
+  slot_arma2_img: {fileID: 1359328141}
 --- !u!1 &1232352741
 GameObject:
   m_ObjectHideFlags: 0
@@ -3671,8 +3665,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0.457}
-  m_SizeDelta: {x: 43.8206, y: 43.5973}
+  m_AnchoredPosition: {x: 0.81, y: 1.29}
+  m_SizeDelta: {x: 105.37, y: 104.82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1362365728
 MonoBehaviour:
@@ -3694,9 +3688,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f53941dc6cdeb054f962db61fe2de991, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 883ab323f0f6cdd4fb70db05e6c1eabe, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

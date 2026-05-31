@@ -37,10 +37,10 @@ public class ObjectInteraction : MonoBehaviour
                         DialogueManager.Instance.EnterDialogue(Resources.Load<TextAsset>("Warnings/No Weapon Warning"), ObjectName);
                     }else levelSelectorPanel.SetActive(true);
                     break;
-                case "AlleyExit":
+                case "AlleyExit": //Saida para a o sensei
                     LevelManager.instance.ChangeLevel("Alley");
                     break;
-                case "LobbyExit":
+                case "LobbyExit": //saida para o apertamento
                     LevelManager.instance.ChangeLevel("Lobby");
                     break;
             }

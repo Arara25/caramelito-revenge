@@ -17,6 +17,13 @@ public class Portrait_Armas : MonoBehaviour
     }
     public void Selecionar_Arma()
     {
-        maletaTela.AdicionarArma(armaOBJ);
+        if (maletaTela.AdicionarArma(armaOBJ))
+        {
+            // EquipmentManager será atualizado pelo próprio MaletaTela
+        }
+        else
+        {
+            maletaTela.Slot_text.text = "Arma já escolhida ou não encontrada";
+        }
     }   
 }

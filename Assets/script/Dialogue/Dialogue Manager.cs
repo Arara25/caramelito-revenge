@@ -23,15 +23,14 @@ public class DialogueManager : MonoBehaviour
     private static DialogueManager _instance;
     
     //Retrato do personagem
-    public GameObject portraitImage;
+    public Image portraitImage;
     public string characterName;
     Dictionary<string, Vector3> portraitSide = new Dictionary<string, Vector3>();
    
+    //Dicionrio para controlar o lado do retrato
 
-    //Dicionário para controlar o lado do retrato
 
-
-    //Variáveis que de controle do ink
+    //Variveis que de controle do ink
     private int index;
     public static DialogueManager Instance
     {
@@ -55,6 +54,14 @@ public class DialogueManager : MonoBehaviour
     {
         dialoguePanel = GameObject.FindGameObjectWithTag("DialoguePanel");
         dialogueText = dialoguePanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        if (dialoguePanel.transform.childCount > 2)
+        {
+            portraitImage = dialoguePanel.transform.GetChild(2).GetComponent<Image>();
+        }
+        else
+        {
+            portraitImage = null;
+        }
         dialogueIsPlaying = false;
         dialoguePanel.SetActive(false);
         for(int i = 0; i < dialoguePanel.transform.GetChild(1).childCount; i++)
@@ -76,8 +83,10 @@ public class DialogueManager : MonoBehaviour
         Time.timeScale = dialogueIsPlaying ? 0 : 1;
         if (!dialogueIsPlaying) return;
         if (Input.GetKeyDown(KeyCode.Space) && !choiceDialogue) ContinueStory();
-        portraitImage = dialoguePanel.transform.GetChild(2).gameObject;
-        portraitImage.GetComponent<Image>().sprite = Resources.Load<Sprite>("Dialogue/dialogue_"+characterName);
+        if (portraitImage != null)
+        {
+            portraitImage.sprite = Resources.Load<Sprite>("Dialogue/dialogue_" + characterName);
+        }
         //portraitImage.transform.localPosition = portraitSide[(string)currentStory.variablesState["side"]];
 
 
@@ -106,8 +115,11 @@ public class DialogueManager : MonoBehaviour
       
         dialoguePanel.SetActive(true);
 
-        portraitImage.GetComponent<Image>().sprite = Resources.Load<Sprite>("Dialogue/dialogue_" + characterName);
-        portraitImage.transform.localPosition = portraitSide[(string)currentStory.variablesState["side"]];
+        if (portraitImage != null)
+        {
+            portraitImage.sprite = Resources.Load<Sprite>("Dialogue/dialogue_" + characterName);
+            portraitImage.transform.localPosition = portraitSide[(string)currentStory.variablesState["side"]];
+        }
 
         ContinueStory();
 
@@ -199,7 +211,6 @@ public class DialogueManager : MonoBehaviour
         choiceDialogue = false;
         ContinueStory();
        
-
     }
 
 

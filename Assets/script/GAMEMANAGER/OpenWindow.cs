@@ -24,16 +24,26 @@ public class OpenWindow : MonoBehaviour
             {
                 maleta.SetActive(true);
                 maletaAberta = true;
-
                 Time.timeScale = 0f;
-
-                
             }
             else
             {
-                    maleta.SetActive(false);
-                    Time.timeScale = 1f;
+                maleta.SetActive(false);
+                Time.timeScale = 1f;
             }
+        }
+    }
+
+    public void OpenMaletaWindow()
+    {
+        if (maleta == null)
+            return;
+
+        if (!maleta.activeInHierarchy)
+        {
+            maleta.SetActive(true);
+            maletaAberta = true;
+            Time.timeScale = 0f;
         }
     }
 }

@@ -58,6 +58,16 @@ public class MaletaTela : MonoBehaviour
             Debug.Log("Adicionou a arma: " + nova_arma.nome + " no slot 2");
             Slot_text.text = "SLOT 1";
         }
+
+        AtualizarEquipmentManager();
         return true;
+    }
+
+    private void AtualizarEquipmentManager()
+    {
+        if (EquipmentManager.Instance != null)
+        {
+            EquipmentManager.Instance.AtualizarArmasDeMaleta(slot_arma1, slot_arma2);
+        }
     }
 }
